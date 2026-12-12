@@ -6,7 +6,12 @@
 <title>Helping Neighbors Norman</title>
 <meta name="description" content="Vecinos que Ayudan - Ayuda en Norman, Oklahoma: comida, vivienda, salud y más. Toque una imagen y escuche la información en español. Help in Norman, Oklahoma, with audio in Spanish.">
 <meta name="theme-color" content="#2B2F77">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232B2F77'/%3E%3Cg fill='%23fff'%3E%3Crect x='19' y='33' width='28' height='22' rx='10'/%3E%3Crect x='19' y='14' width='6' height='28' rx='3'/%3E%3Crect x='26' y='9' width='6' height='33' rx='3'/%3E%3Crect x='33' y='11' width='6' height='31' rx='3'/%3E%3Crect x='40' y='16' width='6' height='26' rx='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Helping Neighbors Norman · Vecinos que Ayudan">
+<meta property="og:description" content="Free and low-cost help in Norman, Oklahoma: food, housing, health and more. Ayuda en Norman, Oklahoma, con audio en español.">
+<meta property="og:image" content="https://helping-neighbors.org/logo-share.png">
+<meta property="og:url" content="https://helping-neighbors.org/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -22,6 +27,7 @@
   --card:#FFFFFF;
   --line:#DDD6EE;
   --wa:#16863F;
+  --sms:#0A66C2;
   --focus:#FFB300;
   --shadow:0 1px 2px rgba(29,33,80,.08), 0 8px 22px rgba(29,33,80,.08);
 }
@@ -94,7 +100,8 @@ main{max-width:980px;margin:0 auto;padding:18px 16px 30px}
 .sosbtn b{display:block;font-size:26px;line-height:1}
 .sosbtn span{font-size:16px;line-height:1.2;display:block}
 
-.sharebar{margin-top:18px;display:flex;justify-content:center}
+.sharebar{margin-top:18px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.sharebar .act{flex:1 1 220px;padding:6px 16px}
 
 /* ---------- crisis tile + detained page ---------- */
 .tiles li.wide{grid-column:1/-1}
@@ -152,6 +159,7 @@ h2.group{font-size:20px;margin:26px 0 10px;padding-bottom:6px;border-bottom:3px 
 .act.listen.on{background:#4A2DB0;border-color:#4A2DB0}
 .act.call{background:var(--indigo);color:#fff}
 .act.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.act.sms{background:var(--sms);border-color:var(--sms);color:#fff}
 .act:active{transform:translateY(1px)}
 .empty{background:#fff;border-radius:20px;padding:20px;box-shadow:var(--shadow)}
 
@@ -178,6 +186,7 @@ footer{background:#fff;border-top:1px solid var(--line);margin-top:20px}
 .langbtn b{font-size:22px;font-weight:700}
 .langbtn small{font-size:13px;color:var(--ink-soft)}
 .tool .pdfnote{display:block;font-weight:400;font-size:.78em;opacity:.85}
+.tool.mcf{grid-column:1/-1;border-style:dashed}
 .tool.dl{grid-column:1/-1;border-style:dashed;min-height:56px;font-size:18px;justify-content:center}
 @media (min-width:700px){.tools.one{grid-template-columns:minmax(0,420px)}}
 .catjump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
@@ -193,6 +202,67 @@ footer{background:#fff;border-top:1px solid var(--line);margin-top:20px}
 h3.group{font-size:19px;margin:18px 0 8px;color:var(--indigo)}
 .act.web{border-color:var(--indigo)}
 .printhead{display:none}
+
+/* ---------- choose what to print ---------- */
+.pick{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:14px 16px 16px;margin:0 0 16px}
+.pick h2{margin:0 0 2px;font-size:23px}
+.pick .hint{margin:0 0 10px;color:var(--ink-soft);font-size:17px}
+.minirow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.mini{border:2px solid var(--indigo);background:#fff;color:var(--indigo);border-radius:999px;padding:6px 16px;min-height:44px;font-weight:700;cursor:pointer}
+.checks{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:620px){.checks{grid-template-columns:1fr 1fr}}
+.check{display:flex;align-items:center;gap:12px;min-height:60px;border:2px solid var(--line);border-radius:14px;padding:6px 12px;cursor:pointer;font-weight:700;font-size:19px;line-height:1.2;background:#fff}
+.check input{width:30px;height:30px;flex:none;margin:0;accent-color:var(--indigo);cursor:pointer}
+.check .sw{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center}
+.check .sw svg{width:30px;height:30px}
+.check small{display:block;font-weight:400;font-size:15px;color:var(--ink-soft)}
+.check .cnt{margin-left:auto;font-weight:400;font-size:16px;color:var(--ink-soft);white-space:nowrap}
+.check.on{border-color:var(--indigo);background:var(--lilac)}
+.printbar{position:sticky;bottom:0;z-index:3;background:var(--paper);border-top:3px solid var(--line);padding:10px 0;margin:0 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.printbar .pcount{font-weight:700;font-size:19px;flex:1 1 200px}
+.printbar .tool{flex:1 1 240px;margin:0}
+.tool[disabled]{opacity:.45;cursor:not-allowed}
+.preview-h{font-size:19px;margin:6px 0 8px;color:var(--ink-soft)}
+.paper{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;overflow-x:auto;box-shadow:var(--shadow)}
+.skipnote{color:var(--ink-soft);font-size:16px;margin:10px 0 0}
+
+/* ---------- the printed table (same look as the whole-list PDF) ---------- */
+#printdoc{display:none}
+.pdoc{color:#000;font-family:"Atkinson Hyperlegible","Open Sans",Arial,sans-serif;font-size:15px;line-height:1.35;min-width:720px}
+.pdoc h1{font-size:26px;margin:0 0 2px}
+.pdoc .pd-sub{margin:0 0 10px;font-size:16px}
+.pdoc .pd-box{border:1.5px solid #000;padding:8px 10px;margin:0 0 10px;font-size:14px}
+.pdoc .pd-box p{margin:2px 0}
+.pdoc .pd-sel{margin:0 0 8px;font-size:14px;font-weight:700}
+.pdoc .pd-index{columns:3;column-gap:24px;margin:0 0 14px;padding-left:22px;font-size:14px}
+.pdoc .pd-sec h2{font-size:18px;text-transform:uppercase;margin:18px 0 6px;letter-spacing:.2px}
+.pdoc .pd-note{margin:0 0 6px;font-size:14px}
+.pdoc table{width:100%;border-collapse:collapse;table-layout:fixed}
+.pdoc th,.pdoc td{border:1px solid #000;padding:5px 6px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.pdoc th{background:#E6E6E6;font-weight:700}
+.pdoc col.c1{width:25%}.pdoc col.c2{width:17%}.pdoc col.c3{width:43%}.pdoc col.c4{width:15%}
+.pdoc td b{display:block}
+.pdoc td small{display:block;font-size:.88em}
+.pdoc tr.pd-g td{background:#F2F2F2;font-weight:700;font-style:italic}
+.pdoc tr{break-inside:avoid;page-break-inside:avoid}
+.pdoc thead{display:table-header-group}
+
+/* ---------- suggest a missing place ---------- */
+.sform{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px;display:grid;gap:14px}
+.sform label{display:block;font-weight:700;font-size:19px}
+.sform input,.sform select,.sform textarea{display:block;width:100%;margin-top:6px;border:2px solid var(--line);border-radius:12px;padding:12px;font-size:19px;background:#fff}
+.sform textarea{min-height:110px;resize:vertical}
+.sform input:focus,.sform select:focus,.sform textarea:focus{border-color:var(--indigo);outline:none}
+.sform .two{display:grid;gap:14px}
+@media (min-width:620px){.sform .two{grid-template-columns:1fr 1fr}}
+.sform .opt{font-weight:400;color:var(--ink-soft)}
+.sform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sform .send{min-height:60px;font-size:20px}
+.fmsg{border-radius:14px;padding:12px 14px;font-size:18px;font-weight:700}
+.fmsg.ok{background:#E3F4E8;color:#0F5A2A;border:2px solid #16863F}
+.fmsg.err{background:#FBE9E9;color:#7A1414;border:2px solid #A61B1B}
+.privacy{color:var(--ink-soft);font-size:16px;margin:0}
+.suggestlink{margin-top:18px}
 
 /* ---------- home layout ---------- */
 .home{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
@@ -216,7 +286,14 @@ main:focus{outline:none}
   .voice-toggle{min-height:40px;padding:4px 12px;font-size:15px}
   .voice-toggle svg{width:22px;height:22px}
   main{max-width:1240px;padding:22px 24px 34px}
-  main[data-view="detained"],main[data-view="s"],main[data-view="l"]{max-width:960px}
+  main[data-view="detained"],main[data-view="s"],main[data-view="l"],main[data-view="suggest"]{max-width:960px}
+  .check{min-height:50px;font-size:16px}
+  .check input{width:24px;height:24px}
+  .check .sw{width:34px;height:34px}.check .sw svg{width:24px;height:24px}
+  .pick h2{font-size:20px}
+  .sform label{font-size:16px}
+  .sform input,.sform select,.sform textarea{font-size:16px;padding:9px 10px}
+  .sform .send{min-height:50px;font-size:17px}
   .home{grid-template-columns:minmax(0,1fr) 320px;align-items:start;gap:26px}
   .home-side{position:sticky;top:16px}
   .ask{padding:12px 16px;margin-bottom:14px}
@@ -316,6 +393,18 @@ main:focus{outline:none}
   .notice{box-shadow:none;border:1px solid #999;border-left:6px solid #A61B1B}
   .linklist .act{border:1px solid #999;min-height:0;justify-content:flex-start}
   .linklist .act::after{content:" " attr(href);font-weight:400;font-size:9pt;margin-left:6px;overflow-wrap:anywhere}
+  /* table printouts (Print this list, Print this part, Choose what to print) */
+  body.print-doc > *:not(#printdoc){display:none!important}
+  body.print-doc #printdoc{display:block!important}
+  .pdoc{font-size:11pt;line-height:1.3;min-width:0}
+  .pdoc h1{font-size:18pt}
+  .pdoc .pd-sub{font-size:11pt}
+  .pdoc .pd-box,.pdoc .pd-sel,.pdoc .pd-index,.pdoc .pd-note{font-size:10pt}
+  .pdoc .pd-sec h2{font-size:13pt;margin:12pt 0 4pt;break-after:avoid;page-break-after:avoid}
+  .pdoc th,.pdoc td{padding:3pt 5pt}
+  .pdoc th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pdoc tr.pd-g td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pdoc a{color:#000;text-decoration:none}
 }
 </style>
 </head>
@@ -323,7 +412,7 @@ main:focus{outline:none}
 <header class="top">
   <div class="top-in">
     <a class="brand" href="#/" id="brandlink" aria-label="Helping Neighbors Norman">
-      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fff"/><g fill="#2B2F77"><rect x="19" y="33" width="28" height="22" rx="10"/><rect x="19" y="14" width="6" height="28" rx="3"/><rect x="26" y="9" width="6" height="33" rx="3"/><rect x="33" y="11" width="6" height="31" rx="3"/><rect x="40" y="16" width="6" height="26" rx="3"/><rect x="9" y="30" width="6" height="20" rx="3" transform="rotate(-28 12 40)"/></g></svg>
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fff"/><g transform="translate(32 33.500) scale(.0575) translate(-632 -631)"><path fill="#2B2F77" d="M632,362 C585,305 525,272 458,272 C340,272 258,370 258,495 C258,700 470,880 632,990 C794,880 1006,700 1006,495 C1006,370 924,272 806,272 C739,272 679,305 632,362 Z"/><path fill="#fff" stroke="#fff" stroke-width="18" stroke-linejoin="round" d="M632,428 L719,499 L719,441 L768,441 L768,539 L812,575 L812,592 L767,592 L767,763 Q767,772 758,772 L507,772 Q498,772 498,763 L498,592 L452,592 L452,575 Z"/><path fill="#D9533A" d="M583,758 L583,666 A49,49 0 0 1 681,666 L681,758 Z"/></g></svg>
       <span><b id="brandName">Helping Neighbors</b><small id="sub">Norman, Oklahoma</small></span>
     </a>
     <div class="ctl">
@@ -337,6 +426,7 @@ main:focus{outline:none}
 </header>
 
 <main id="app" tabindex="-1"></main>
+<div id="printdoc" aria-hidden="true"></div>
 
 <footer>
   <div class="foot-in">
@@ -359,7 +449,16 @@ main:focus{outline:none}
 "use strict";
 
 /* ===================== settings ===================== */
-const SITE = "https://hbedle-subsurface.github.io/helping-neighbors-norman/";
+const SITE = "https://helping-neighbors.org/";
+/* "Suggest a missing place" form. Submissions are emailed to you by Web3Forms (free),
+   so your email address never appears on the site. To turn it on: go to
+   https://web3forms.com, type the email address that should get the suggestions,
+   and they will email you an Access Key. Paste that key between the quotes below.
+   (The key is safe to have in public code: it can only send email to you.) */
+const SUGGEST_FORM_KEY = "";
+/* McFarlin UMC keeps the most up-to-date full community resource list (a PDF they update often).
+   We link to their page, not the PDF itself, because the PDF's address changes with each update. */
+const MCFARLIN_LIST = "https://mcfarlinumc.org/missions/if-you-need-help/";
 const store = {
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
   set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
@@ -393,7 +492,33 @@ const T = {
     spokenIntro:"¿Qué ayuda necesita? Toque una imagen. Las imágenes son: ",
     copied:"Copiado", noMic:"Su teléfono no permite hablar aquí. Escriba la palabra.",
     spokenCount:n=>n+(n===1?" lugar.":" lugares."), via:"Vecinos que Ayudan - Norman",
-    langName:"es", speechLang:"es-US", sayStop:"Voz apagada"
+    langName:"es", speechLang:"es-US", sayStop:"Voz apagada",
+    text:"Mensaje", shareSiteText:"Enviar esta página por mensaje de texto", shareSectionText:"Enviar esta página por mensaje de texto",
+    copiedText:"Copiado. Péguelo en un mensaje de texto o un correo.",
+    choosePrint:"Elegir qué imprimir", chooseSub:"Escoja los temas y los lugares que quiere. Luego toque Imprimir.",
+    step1:"1. ¿Qué temas?", step1hint:"Toque cada tema que quiere imprimir.",
+    step2:"2. ¿En qué lugares?", step2hint:"Muchas líneas de teléfono y servicios por internet ayudan a todos. Deje marcada la última casilla para incluirlos.",
+    selAll:"Marcar todos", selNone:"Quitar todos", preview:"Así se va a ver la hoja impresa:", printNow:"Imprimir",
+    willPrint:n=>n+(n===1?" lugar para imprimir":" lugares para imprimir"), pickOne:"Escoja por lo menos un tema.",
+    skipped:"No hay lugares en los lugares que escogió para: ",
+    docTitle:"Lista de recursos de la comunidad", docSub:"Ayuda gratuita y de bajo costo en Norman, Oklahoma, y sus alrededores",
+    docBox1:"Los horarios y las reglas cambian. Llame antes de ir.",
+    docBox2:"Emergencia: 911 · Crisis emocional o suicidio: 988 (oprima 2 para español) · ¿No sabe a quién llamar?: 211",
+    docBox3:"En internet, con botones para llamar y ver el mapa, y audio en español y en inglés: ",
+    colOrg:"Organización", colAddr:"Dirección", colHours:"Horario y requisitos", colPhone:"Teléfono",
+    docShowing:"Esta hoja muestra: ", docOnly:"Solo en: ", updated:"Actualizada en noviembre de 2026",
+    immTitle:"Inmigración: consulados e información de la corte",
+    immNote:"Las reglas de inmigración cambian seguido. Para ayuda legal, vea los abogados de inmigración en la sección \"Recién llegados a Estados Unidos\".",
+    mcfarlin:"Lista completa de recursos de McFarlin UMC", mcfarlinSub:"La lista más al día · en inglés · abre su sitio web", mcfarlinDoc:"Lista completa y más al día (en inglés), de McFarlin UMC: ", suggestBtn:"Avísenos de un lugar que falta", suggestTitle:"¿Falta un lugar en la lista?",
+    suggestSub:"Si conoce un lugar que ayuda a la gente y no está en esta lista, cuéntenos aquí. Lo vamos a revisar y agregar.",
+    fName:"Nombre del lugar", fReq:"(obligatorio)", fOpt:"(si lo sabe)", fOptional:"(opcional)", fTopic:"¿Qué tipo de ayuda da?", fTopicAny:"No estoy seguro/a",
+    fAddr:"Dirección o pueblo", fPhone:"Teléfono", fWeb:"Sitio web", fHours:"Horario y cualquier otra cosa que debamos saber",
+    fYou:"Su nombre", fContact:"Su teléfono o correo, por si tenemos una pregunta", fSend:"Enviar", fSending:"Enviando…",
+    fThanks:"¡Gracias! Lo recibimos. Lo vamos a revisar y agregar a la lista.",
+    fError:"Lo sentimos, no se pudo enviar. Por favor intente otra vez en unos minutos.",
+    fNotSet:"Este formulario todavía no está activado.", fNeedName:"Escriba el nombre del lugar.",
+    fPrivacy:"Lo que escriba aquí se manda solamente al equipo de Vecinos que Ayudan. No se publica.",
+    suggestSpoken:"¿Falta un lugar en la lista? Escriba el nombre del lugar y lo que sepa. Luego toque Enviar."
   },
   en:{
     otherLangs:"Help sheets in other languages · Hojas de ayuda en otros idiomas", moreOptions:"More options",
@@ -418,7 +543,33 @@ const T = {
     spokenIntro:"What help do you need? Tap a picture. The pictures are: ",
     copied:"Copied", noMic:"Your phone does not allow speaking here. Please type the word.",
     spokenCount:n=>n+(n===1?" place.":" places."), via:"Helping Neighbors Norman",
-    langName:"en", speechLang:"en-US", sayStop:"Voice off"
+    langName:"en", speechLang:"en-US", sayStop:"Voice off",
+    text:"Text", shareSiteText:"Send this page by text message", shareSectionText:"Send this page by text message",
+    copiedText:"Copied. Paste it into a text message or an email.",
+    choosePrint:"Choose what to print", chooseSub:"Pick the topics and towns you want. Then tap Print.",
+    step1:"1. Which topics?", step1hint:"Tap each topic you want to print.",
+    step2:"2. Which towns?", step2hint:"Many phone lines and online services help everyone. Keep the last box checked to include them.",
+    selAll:"Select all", selNone:"Clear all", preview:"This is how the printout will look:", printNow:"Print",
+    willPrint:n=>n+(n===1?" place to print":" places to print"), pickOne:"Pick at least one topic.",
+    skipped:"Nothing in the towns you picked for: ",
+    docTitle:"Community Resource List", docSub:"Free and low-cost help in and around Norman, Oklahoma",
+    docBox1:"Hours and rules change. Please call before you go.",
+    docBox2:"Emergency: 911 · Emotional crisis or suicide: 988 (press 2 for Spanish) · Not sure who to call: 211",
+    docBox3:"Online, with phone and map buttons and audio in English and Spanish: ",
+    colOrg:"Organization", colAddr:"Address", colHours:"Hours and requirements", colPhone:"Phone",
+    docShowing:"This copy shows: ", docOnly:"Only in: ", updated:"Updated November 2026",
+    immTitle:"Immigration: consulates and court information",
+    immNote:"Immigration rules change often. For legal help, see the immigration lawyers listed under \"New to the U.S.\"",
+    mcfarlin:"McFarlin UMC's full Community Resource List", mcfarlinSub:"The most up-to-date list · opens their website", mcfarlinDoc:"Full, most up-to-date list from McFarlin UMC: ", suggestBtn:"Suggest a missing place", suggestTitle:"Is a place missing from the list?",
+    suggestSub:"If you know a place that helps people and it is not on this list, tell us here. We will check it and add it.",
+    fName:"Name of the place", fReq:"(required)", fOpt:"(if you know it)", fOptional:"(optional)", fTopic:"What kind of help do they give?", fTopicAny:"Not sure",
+    fAddr:"Address or town", fPhone:"Phone", fWeb:"Website", fHours:"Hours and anything else we should know",
+    fYou:"Your name", fContact:"Your phone or email, in case we have a question", fSend:"Send", fSending:"Sending…",
+    fThanks:"Thank you! We got it. We will check it and add it to the list.",
+    fError:"Sorry, it did not send. Please try again in a few minutes.",
+    fNotSet:"This form is not turned on yet.", fNeedName:"Please type the name of the place.",
+    fPrivacy:"What you type here goes only to the Helping Neighbors team. It is not posted anywhere.",
+    suggestSpoken:"Is a place missing from the list? Type the name of the place and anything you know. Then tap Send."
   }
 };
 const t = () => T[LANG];
@@ -458,7 +609,10 @@ const UI = {
   download:`<path fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10l5 5 5-5M4 20h16"/>`,
   globe:`<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3.300-3 14.700 0 18M12 3c3 3.300 3 14.700 0 18"/></g>`,
   list:`<g fill="currentColor"><circle cx="4.500" cy="6" r="1.800"/><circle cx="4.500" cy="12" r="1.800"/><circle cx="4.500" cy="18" r="1.800"/><rect x="9" y="4.800" width="13" height="2.400" rx="1.200"/><rect x="9" y="10.800" width="13" height="2.400" rx="1.200"/><rect x="9" y="16.800" width="13" height="2.400" rx="1.200"/></g>`,
-  link:`<path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700L12 6.300M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700L12 17.700"/>`
+  link:`<path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700L12 6.300M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700L12 17.700"/>`,
+  sms:`<path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><g fill="#000" fill-opacity=".35"><circle cx="7.500" cy="10.500" r="1.600"/><circle cx="12" cy="10.500" r="1.600"/><circle cx="16.500" cy="10.500" r="1.600"/></g>`,
+  choose:`<g fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="3.500" width="6" height="6" rx="1.200"/><path d="M4 6.600l1.300 1.300L7.600 5.300"/><rect x="2.500" y="14.500" width="6" height="6" rx="1.200"/><path d="M12 6.500h9.500M12 17.500h9.500"/></g>`,
+  plus:`<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M12 5v14M5 12h14"/>`
 };
 const ui = (name, cls="") => `<svg viewBox="0 0 24 24" class="${cls}" aria-hidden="true" focusable="false">${UI[name]}</svg>`;
 
@@ -483,6 +637,43 @@ const mapHref = it => {
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 };
 const webHref = w => /^https?:/.test(w) ? w : "https://" + w;
+
+/* ---- alphabetical order ----
+   Every list on the site is shown A to Z by the name shown in the current language.
+   A leading "The" is skipped (The Mission is under M), as in a phone book.
+   Area subheadings (Norman, Moore...) keep the order they first appear in data.js,
+   with listings that have no subheading ("Other") last. */
+const sortKey = it => norm(itemName(it)).replace(/^["'“«\s]+/,"").replace(/^(the|el|la|los|las)\s+/,"");
+const byName = (a,b) => sortKey(a).localeCompare(sortKey(b), LANG, {numeric:true, sensitivity:"base"});
+function groupList(list){
+  const order = [], seen = {};
+  list.forEach(it => { const g = itemGroup(it); if (!(g in seen)){ seen[g] = []; order.push(g); } seen[g].push(it); });
+  if ("" in seen && order.length > 1){ order.splice(order.indexOf(""),1); order.push(""); }
+  return order.map(g => ({ g: g || t().other, items: seen[g].slice().sort(byName) }));
+}
+
+/* ---- towns, for "Choose what to print" ----
+   Each listing in data.js has "t": norman, east, moore, okc, other or any.
+   "any" means no street address: phone lines, online help, or groups that serve the whole area. */
+const TOWNS = [
+  { id:"norman", en:"Norman", es:"Norman" },
+  { id:"east",   en:"East Norman, Noble & Lexington", es:"Este de Norman, Noble y Lexington" },
+  { id:"moore",  en:"Moore & south OKC", es:"Moore y el sur de Oklahoma City" },
+  { id:"okc",    en:"Oklahoma City", es:"Oklahoma City" },
+  { id:"other",  en:"Other towns", es:"Otros pueblos y ciudades", sub:{ en:"Blanchard, Newcastle, Texas", es:"Blanchard, Newcastle, Texas" } },
+  { id:"any",    en:"Phone, online or the whole area", es:"Por teléfono, internet o para toda el área", sub:{ en:"No street address to visit", es:"Sin una dirección para visitar" } }
+];
+const ALL_TOWNS = TOWNS.map(x => x.id);
+function itemTown(it){
+  if (it.t) return it.t;
+  const a = it.a || "";
+  if (!a) return "any";
+  if (/\bOKC\b|Oklahoma City/i.test(a)) return "okc";
+  if (/Moore/i.test(a)) return "moore";
+  if (/Noble|Lexington/i.test(a)) return "east";
+  if (/,\s*\w/.test(a)) return "other";
+  return "norman";
+}
 function toast(msg){ const el=$("#toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),2600); }
 
 /* ===================== speech ===================== */
@@ -681,7 +872,29 @@ function cardSpeech(it){
 function waShare(text){ window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener"); }
 const slug = it => norm(it.n).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const siteLink = hash => SITE + (LANG==="es" ? "?lang=es" : "") + (hash || "");
-function shareItem(it){
+/* Text message (SMS / iMessage). Opens the phone's own Messages app with the text filled in;
+   the person picks who to send it to. iPhones and Macs use "sms:&body=", Android uses "sms:?body=".
+   On a Windows or Linux computer, which usually cannot send texts, the message is copied instead. */
+function copyText(text){
+  const done = () => toast(t().copiedText);
+  if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done, () => oldCopy(text, done)); }
+  else oldCopy(text, done);
+}
+function oldCopy(text, done){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  ta.remove(); done();
+}
+function smsShare(text){
+  const ua = navigator.userAgent || "";
+  const apple = /iPhone|iPad|iPod|Macintosh/i.test(ua);
+  const phone = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+  if (apple || phone) location.href = "sms:" + (apple ? "&" : "?") + "body=" + encodeURIComponent(text);
+  else copyText(text);
+}
+function shareLines(it){
   const lines = [itemName(it)];
   if (itemAddr(it)) lines.push(itemAddr(it));
   if (itemDet(it)) lines.push(itemDet(it));
@@ -689,7 +902,18 @@ function shareItem(it){
   if (it.w) lines.push(webHref(it.w));
   if (itemAddr(it)) lines.push(mapHref(it));
   lines.push("", t().via + ": " + siteLink("#/l/" + slug(it)));
-  waShare(lines.join("\n"));
+  return lines.join("\n");
+}
+function shareItem(it){ waShare(shareLines(it)); }
+function textItem(it){ smsShare(shareLines(it)); }
+/* WhatsApp and Text buttons side by side, for sharing a whole page */
+function sharePairHtml(id, waLabel, textLabel){
+  return `<div class="sharebar"><button type="button" class="act sms" id="${id}Text">${ui("sms")}<span>${esc(textLabel)}</span></button><button type="button" class="act wa" id="${id}Wa">${ui("wa")}<span>${esc(waLabel)}</span></button></div>`;
+}
+function wireSharePair(id, text){
+  const a = $("#" + id + "Text"), b = $("#" + id + "Wa");
+  if (a) a.addEventListener("click", () => smsShare(text));
+  if (b) b.addEventListener("click", () => waShare(text));
 }
 
 /* ===================== views ===================== */
@@ -719,14 +943,96 @@ function printPdfHtml(){
 function downloadHtml(){
   return `<a class="tool dl" href="${esc(t().pdf)}" target="_blank" rel="noopener">${ui("download")}<span>${esc(t().download)}</span></a>`;
 }
-function toolsHtml(kind){
-  if (kind === "side") return `<div class="tools side"><a class="tool" href="#/all">${ui("list")}<span>${esc(t().seeAll)}</span></a>${printPdfHtml()}</div>`;
+function chooseHtml(catId){
+  return `<a class="tool" href="#/print/${catId || ""}">${ui("choose")}<span>${esc(t().choosePrint)}</span></a>`;
+}
+function toolsHtml(kind, catId){
+  if (kind === "side") return `<div class="tools side"><a class="tool" href="#/all">${ui("list")}<span>${esc(t().seeAll)}</span></a>${printPdfHtml()}${chooseHtml()}${mcfarlinHtml()}<a class="tool" href="#/suggest">${ui("plus")}<span>${esc(t().suggestBtn)}</span></a></div>`;
   // kind "all": home page (see all + print all); "cat": a category page; "page": just print
   if (kind === "all") return `<div class="tools"><a class="tool" href="#/all">${ui("list")}<span>${esc(t().seeAll)}</span></a>${printPdfHtml()}</div>`;
-  if (kind === "cat") return `<div class="tools"><button type="button" class="tool print" data-print="page">${ui("printer")}<span>${esc(t().printThis)}</span></button><a class="tool" href="#/all">${ui("list")}<span>${esc(t().seeAll)}</span></a></div>`;
-  if (kind === "allpage") return `<div class="tools one">${printPdfHtml()}</div>`;
+  if (kind === "cat") return `<div class="tools"><button type="button" class="tool print" data-print="cat" data-cat="${catId}">${ui("printer")}<span>${esc(t().printThis)}</span></button>${chooseHtml(catId)}</div>`;
+  if (kind === "allpage") return `<div class="tools">${printPdfHtml()}${chooseHtml()}${mcfarlinHtml()}</div>`;
   return `<div class="tools one"><button type="button" class="tool print" data-print="page">${ui("printer")}<span>${esc(t().printPage)}</span></button></div>`;
 }
+function mcfarlinHtml(){
+  return `<a class="tool mcf" href="${MCFARLIN_LIST}" target="_blank" rel="noopener">${ui("link")}<span>${esc(t().mcfarlin)}<small class="pdfnote">${esc(t().mcfarlinSub)}</small></span></a>`;
+}
+function suggestLinkHtml(){
+  return `<p class="suggestlink"><a class="back" href="#/suggest" style="background:var(--sms)">${ui("plus")}<span>${esc(t().suggestBtn)}</span></a></p>`;
+}
+
+/* ---- table printouts ----
+   "Print this list", "Print this part" and "Choose what to print" all print a black-and-white,
+   landscape table in the same layout as the whole-list PDF. The PDFs are made from this same
+   table (see build-pdfs.js), so the printouts and the PDFs always match. */
+const IMM = "imm";   // the immigration topic: consulates and the court phone line
+const PRINT_TOPICS = () => CATS.map(c => c.id).concat(IMM);
+const topicLabel = id => id === IMM ? t().immTitle : (catById[id][LANG].label || catById[id][LANG].short);
+function topicItems(id){
+  if (id === IMM){
+    const lines = ITEMS.filter(i => i.phoneLine).sort(byName);
+    const cons = ITEMS.filter(i => i.cats.includes("detained") && !i.phoneLine && (i.p || i.a)).sort(byName);
+    return lines.concat(cons);
+  }
+  return ITEMS.filter(it => it.cats.includes(id));
+}
+function selectedItems(id, towns){
+  const list = topicItems(id);
+  if (id === IMM || towns.length === ALL_TOWNS.length) return list;
+  return list.filter(it => towns.includes(itemTown(it)));
+}
+function rowHtml(it){
+  const name = `<b>${esc(itemName(it))}</b>` + (it.w ? `<small>${esc(it.w)}</small>` : "") + (it.e ? `<small>${esc(it.e)}</small>` : "");
+  let phone = it.p ? esc(it.p) : "";
+  if (it.p2) phone += (phone ? "<br>" : "") + `<small>${esc(it.p2[LANG] || it.p2.en)}: ${esc(it.p2.num)}</small>`;
+  return `<tr><td>${name}</td><td>${esc(itemAddr(it) || "")}</td><td>${esc(itemDet(it))}</td><td>${phone}</td></tr>`;
+}
+function printDocHtml(topics, towns){
+  const secs = [], shown = [];
+  topics.forEach(id => {
+    const list = selectedItems(id, towns);
+    if (!list.length) return;
+    shown.push(id);
+    const groups = id === IMM ? [{ g:"", items:list }] : groupList(list);
+    const body = groups.map(gr => (groups.length > 1 ? `<tr class="pd-g"><td colspan="4">${esc(gr.g)}</td></tr>` : "") + gr.items.map(rowHtml).join("")).join("");
+    secs.push(`<section class="pd-sec"><h2>${esc(topicLabel(id))}</h2>${id === IMM ? `<p class="pd-note">${esc(t().immNote)}</p>` : ""}
+      <table><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+      <thead><tr><th>${esc(t().colOrg)}</th><th>${esc(t().colAddr)}</th><th>${esc(t().colHours)}</th><th>${esc(t().colPhone)}</th></tr></thead>
+      <tbody>${body}</tbody></table></section>`);
+  });
+  const whole = topics.length === PRINT_TOPICS().length && towns.length === ALL_TOWNS.length;
+  const townNames = TOWNS.filter(x => towns.includes(x.id)).map(x => x[LANG]);
+  const sel = whole ? "" : `<p class="pd-sel">${esc(t().docShowing + shown.map(topicLabel).join(" · "))}${towns.length < ALL_TOWNS.length ? "<br>" + esc(t().docOnly + townNames.join(" · ")) : ""}</p>`;
+  const index = shown.length > 1 ? `<ol class="pd-index">${shown.map(id => `<li>${esc(topicLabel(id))}</li>`).join("")}</ol>` : "";
+  const site = siteLink("").replace(/^https:\/\//,"").replace(/\/$/,"");
+  return { shown, html: `<div class="pdoc" lang="${LANG}">
+    <h1>${esc(t().docTitle)}</h1><p class="pd-sub">${esc(t().docSub)}</p>
+    <div class="pd-box"><p><b>${esc(t().docBox1)}</b></p><p>${esc(t().docBox2)}</p><p>${esc(t().docBox3)}${esc(site)}</p><p>${esc(t().mcfarlinDoc)}${esc(MCFARLIN_LIST.replace(/^https:\/\//,"").replace(/\/$/,""))}</p><p>${esc(t().updated)}</p></div>
+    ${sel}${index}${secs.join("")}</div>` };
+}
+/* Fill the hidden print area and switch the page to landscape. Used by the print buttons and by build-pdfs.js. */
+function preparePrintDoc(topics, towns){
+  $("#printdoc").innerHTML = printDocHtml(topics, towns).html;
+  document.body.classList.add("print-doc");
+  let ps = $("#pagesize");
+  if (!ps){ ps = document.createElement("style"); ps.id = "pagesize"; document.head.appendChild(ps); }
+  ps.textContent = "@page{size:letter landscape;margin:0.5in}";
+}
+function clearPrintDoc(){
+  document.body.classList.remove("print-doc");
+  const ps = $("#pagesize"); if (ps) ps.remove();
+  $("#printdoc").innerHTML = "";
+}
+function printTable(topics, towns){
+  stopSpeech();
+  preparePrintDoc(topics, towns || ALL_TOWNS);
+  setTimeout(() => window.print(), 60);
+}
+window.HNN_preparePrintDoc = (lang) => { LANG = lang || LANG; preparePrintDoc(PRINT_TOPICS(), ALL_TOWNS); };
+let printSel = null;   // what the "Choose what to print" page has picked, for Ctrl+P / Cmd+P there
+window.addEventListener("beforeprint", () => {
+  if (!document.body.classList.contains("print-doc") && printSel && app.dataset.view === "print" && printSel.topics.length) preparePrintDoc(printSel.topics, printSel.towns);
+});
 function printHead(title){
   const d = new Date().toLocaleDateString(LANG === "es" ? "es-US" : "en-US", {year:"numeric", month:"long", day:"numeric"});
   return `<div class="printhead"><b>Helping Neighbors Norman · Vecinos que Ayudan</b><p><b>${esc(title)}</b></p><p>${esc(t().printedNote)} ${esc(SITE.replace(/^https:\/\//,""))}</p><p>${esc(t().printedOn + d)}</p></div>`;
@@ -742,12 +1048,13 @@ function doPrint(part){
 window.addEventListener("afterprint", () => {
   document.body.classList.remove("print-part");
   document.querySelectorAll(".print-me").forEach(x => x.classList.remove("print-me"));
+  clearPrintDoc();
 });
 function wireTools(root){
   root.querySelectorAll("[data-print]").forEach(b => b.addEventListener("click", () => {
     const k = b.dataset.print;
     if (k === "all"){ printOnOpen = true; if (location.hash === "#/all") route(); else location.hash = "#/all"; return; }
-    if (k === "part") return doPrint(b.closest(".allsec"));
+    if (k === "cat" || k === "part") return printTable([b.dataset.cat]);
     doPrint(null);
   }));
 }
@@ -777,7 +1084,7 @@ function homeView(){
         <a class="sosbtn" href="tel:211">${ui("phone")}<div><b>211</b><span>${esc(t().s211)}. ${esc(t().s211d)}</span></div></a>
       </div>
     </section>
-    <div class="sharebar"><button type="button" class="act wa" id="shareSite" style="padding:6px 22px">${ui("wa")}<span>${esc(t().shareSite)}</span></button></div>
+    ${sharePairHtml("shareSite", t().shareSite, t().shareSiteText)}
     </aside></div>`;
   document.title = t().brand + " Norman";
 
@@ -791,7 +1098,7 @@ function homeView(){
     location.hash = c.id === "detained" ? "#/detained" : "#/c/" + c.id;
   }));
   $("#findForm").addEventListener("submit", e => { e.preventDefault(); const v=$("#q").value.trim(); if(v) location.hash = "#/s/" + encodeURIComponent(v); });
-  $("#shareSite").addEventListener("click", () => waShare(t().via + "\n" + siteLink("")));
+  wireSharePair("shareSite", t().via + "\n" + siteLink(""));
   wireTools(app);
   setupMic();
 }
@@ -831,7 +1138,8 @@ function cardHtml(it, showChips){
     it.p ? `<a class="act call" href="${telHref(it.p)}" aria-label="${esc(t().call)} ${esc(itemName(it))}">${ui("phone")}<span>${esc(t().call)}</span></a>` : "",
     a ? `<a class="act" href="${esc(mapHref(it))}" target="_blank" rel="noopener" aria-label="${esc(t().map)} ${esc(itemName(it))}">${ui("pin")}<span>${esc(t().map)}</span></a>` : "",
     it.w ? `<a class="act web" href="${esc(webHref(it.w))}" target="_blank" rel="noopener" aria-label="${esc(t().site)} ${esc(itemName(it))}">${ui("link")}<span>${esc(t().site)}</span></a>` : "",
-    `<button type="button" class="act wa" data-act="share" aria-label="${esc(t().share)}">${ui("wa")}<span>${esc(t().share)}</span></button>`
+    `<button type="button" class="act sms" data-act="text" aria-label="${esc(t().shareSiteText)}: ${esc(itemName(it))}">${ui("sms")}<span>${esc(t().text)}</span></button>`,
+    `<button type="button" class="act wa" data-act="share" aria-label="${esc(t().share)}: ${esc(itemName(it))}">${ui("wa")}<span>${esc(t().share)}</span></button>`
   ].join("");
   return `<article class="card" style="--c:${color}" data-i="${ITEMS.indexOf(it)}"><h3>${esc(itemName(it))}</h3>${chips}${rows.join("")}<div class="acts">${acts}</div></article>`;
 }
@@ -843,6 +1151,7 @@ function wireCards(root){
     if (!canSpeak) l.hidden = true;
     l.addEventListener("click", () => speak(cardSpeech(it), l));
     card.querySelector('[data-act="share"]').addEventListener("click", () => shareItem(it));
+    card.querySelector('[data-act="text"]').addEventListener("click", () => textItem(it));
   });
 }
 
@@ -852,9 +1161,7 @@ function categoryView(id){
   stopSpeech();
   const c = catById[id]; if (!c){ location.hash = "#/"; return; }
   const list = ITEMS.filter(it => it.cats.includes(id));
-  const groups = [], seen = {};
-  list.forEach(it => { const g = itemGroup(it) || t().other; if(!(g in seen)){ seen[g]=[]; groups.push(g); } seen[g].push(it); });
-  const body = groups.map(g => (groups.length > 1 ? `<h2 class="group">${esc(g)}</h2>` : "") + seen[g].map(it => cardHtml(it,false)).join("")).join("");
+  const body = groupedCards(list, "h2");
   app.innerHTML = `${backHtml()}${printHead(c[LANG].label || c[LANG].short)}
     <div class="cathead">
       <div class="ico" style="background:${c.color}">${catIcon(id)}</div>
@@ -862,9 +1169,10 @@ function categoryView(id){
       <button type="button" class="bigspeak" id="catSpeak" aria-label="${esc(t().listen)}">${ui("speaker")}</button>
     </div>
     <p class="count">${esc(t().places(list.length))}</p>
-    ${toolsHtml("cat")}
+    ${toolsHtml("cat", id)}
     <div class="cards-wrap">${body}</div>
-    <p style="margin-top:18px"><a class="back" href="#/all" style="background:var(--violet)">${ui("list")}<span>${esc(t().seeAll)}</span></a></p>`;
+    <p style="margin-top:18px"><a class="back" href="#/all" style="background:var(--violet)">${ui("list")}<span>${esc(t().seeAll)}</span></a></p>
+    ${suggestLinkHtml()}`;
   document.title = c[LANG].short + " - " + t().brand + " Norman";
   wireTools(app);
   $("#catSpeak").addEventListener("click", e => speak(c[LANG].short + ". " + c[LANG].blurb + ". " + t().spokenCount(list.length), e.currentTarget));
@@ -875,9 +1183,8 @@ function categoryView(id){
 }
 
 function groupedCards(list, H){
-  const groups = [], seen = {};
-  list.forEach(it => { const g = itemGroup(it) || t().other; if(!(g in seen)){ seen[g]=[]; groups.push(g); } seen[g].push(it); });
-  return groups.map(g => (groups.length > 1 ? `<${H} class="group">${esc(g)}</${H}>` : "") + seen[g].map(it => cardHtml(it,false)).join("")).join("");
+  const groups = groupList(list);
+  return groups.map(gr => (groups.length > 1 ? `<${H} class="group">${esc(gr.g)}</${H}>` : "") + gr.items.map(it => cardHtml(it,false)).join("")).join("");
 }
 function allView(){
   stopSpeech();
@@ -887,7 +1194,7 @@ function allView(){
     if (!list.length) return "";
     return `<section class="allsec" id="all-${c.id}">
       <div class="allhead" style="background:${c.color}"><div class="aico">${catIcon(c.id)}</div><h2>${esc(c[LANG].short)} <span style="font-weight:400;font-size:17px">(${list.length})</span></h2>
-        <button type="button" class="tool" data-print="part">${ui("printer")}<span>${esc(t().printPart)}</span></button></div>
+        <button type="button" class="tool" data-print="part" data-cat="${c.id}">${ui("printer")}<span>${esc(t().printPart)}</span></button></div>
       <div class="cards-wrap">${groupedCards(list, "h3")}</div></section>`;
   }).join("");
   app.innerHTML = `${backHtml()}${printHead(t().allTitle)}
@@ -899,7 +1206,8 @@ function allView(){
     <p class="count printall-only">${esc(t().places(total))}</p>
     ${toolsHtml("allpage")}
     <nav class="catjump" aria-label="${esc(t().goTo)}">${CATS.map(c => `<button type="button" data-go="${c.id}" style="background:${c.color}">${catIcon(c.id)}<span>${esc(c[LANG].short)}</span></button>`).join("")}</nav>
-    ${secs}`;
+    ${secs}
+    ${suggestLinkHtml()}`;
   document.title = t().allTitle + " - " + t().brand + " Norman";
   $("#backBtn").addEventListener("click", () => { if (VOICE) speak(t().back, null); });
   $("#allSpeak").addEventListener("click", e => speak(t().allTitle + ". " + t().spokenCount(total) + " " + CATS.map(c => c[LANG].short).join(", ") + ".", e.currentTarget));
@@ -938,7 +1246,8 @@ function searchView(q){
   const res = searchItems(q);
   app.innerHTML = `${backHtml()}
     <div class="cathead"><div><h1>“${esc(q)}”</h1><p>${esc(t().results(res.length))}</p></div></div>
-    ${res.length ? res.map(it => cardHtml(it,true)).join("") : `<div class="empty">${esc(t().none)}</div>`}`;
+    ${res.length ? res.map(it => cardHtml(it,true)).join("") : `<div class="empty">${esc(t().none)}</div>`}
+    ${suggestLinkHtml()}`;
   document.title = q + " - " + t().brand + " Norman";
   wireCards(app);
   window.scrollTo(0,0);
@@ -969,9 +1278,11 @@ function detainedSpeech(key){
 }
 function detainedView(){
   stopSpeech();
-  const lawyers = DET.lawyers.map(n => ITEMS.find(i => i.n === n)).filter(Boolean);
-  const cons = ITEMS.filter(i => i.cats.includes("detained") && !i.phoneLine);
-  const phones = ITEMS.filter(i => i.phoneLine);
+  const lawyers = DET.lawyers.map(n => ITEMS.find(i => i.n === n)).filter(Boolean).sort(byName);
+  // consulates A to Z; the notes without a phone ("Venezuela", "Another country") stay at the end
+  const consAll = ITEMS.filter(i => i.cats.includes("detained") && !i.phoneLine);
+  const cons = consAll.filter(i => i.p).sort(byName).concat(consAll.filter(i => !i.p));
+  const phones = ITEMS.filter(i => i.phoneLine).sort(byName);
   const sec = id => DET.sections.find(x => x.id === id);
   const jumps = [["lawyer",t().jLawyer,"lawyer"],["find",t().jFind,"find"],["cons",t().jCons,"cons"],["rights",t().jRights,"rights"],["plan",t().jPlan,"plan"],["links",t().jLinks,"links"]];
   app.innerHTML = `${backHtml()}${printHead(t().detainedTile)}
@@ -990,7 +1301,7 @@ function detainedView(){
     <section class="dsec" id="sec-links">${secHead("links", t().secLinks, "")}
       <div class="linklist">${DET.links.map(l => { const lg = l.langs && l.langs[LANG]; return `<a class="act" href="${esc(l.url)}" target="_blank" rel="noopener">${ui("link")}<span>${esc(l.label[LANG])}<small>${esc(l.src)}${lg ? " · " + esc(lg) : ""}</small></span></a>`; }).join("")}</div>
       <p class="srcnote">${esc(DET.source[LANG])}</p>
-      <div class="sharebar"><button type="button" class="act wa" id="shareDet" style="padding:6px 22px">${ui("wa")}<span>${esc(t().shareSection)}</span></button></div>
+      ${sharePairHtml("shareDet", t().shareSection, t().shareSectionText)}
       <div style="margin-top:14px">${toolsHtml("page")}</div>
     </section>`;
   document.title = t().detainedTile + " - " + t().brand + " Norman";
@@ -999,7 +1310,7 @@ function detainedView(){
     const el = $("#sec-" + b.dataset.jump); if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
   }));
   app.querySelectorAll('[data-act="dlisten"]').forEach(b => b.addEventListener("click", () => speak(detainedSpeech(b.dataset.key), b)));
-  $("#shareDet").addEventListener("click", () => waShare(t().detainedTile + "\n" + siteLink("#/detained")));
+  wireSharePair("shareDet", t().detainedTile + "\n" + siteLink("#/detained"));
   wireTools(app);
   wireCards(app);
   app.focus({preventScroll:true}); window.scrollTo(0,0);
@@ -1015,6 +1326,135 @@ function listingView(sl){
   $("#backBtn").addEventListener("click", () => { if (VOICE) speak(t().back, null); });
   wireCards(app);
   window.scrollTo(0,0);
+}
+
+/* ===================== choose what to print ===================== */
+const PRINTER_ICON = svg('<path fill="#fff" d="M18 5h28v15H18z"/><path fill="#fff" d="M11 23h42a6 6 0 0 1 6 6v18H49v12H15V47H5V29a6 6 0 0 1 6-6zm11 20v9h20v-9z"/>');
+function parseList(s, valid){
+  if (s === "all") return valid.slice();
+  const want = String(s || "").split(",");
+  return valid.filter(x => want.includes(x));
+}
+function printView(a, b){
+  stopSpeech();
+  const topicsAll = PRINT_TOPICS();
+  printSel = { topics: parseList(a, topicsAll), towns: b ? parseList(b, ALL_TOWNS) : ALL_TOWNS.slice() };
+  const topicBox = id => {
+    const color = id === IMM ? DET_COLOR : catById[id].color;
+    return `<label class="check"><input type="checkbox" name="topic" value="${id}"><span class="sw" style="background:${color}">${catIcon(id === IMM ? "detained" : id)}</span><span>${esc(topicLabel(id))}</span><span class="cnt" data-cnt="${id}"></span></label>`;
+  };
+  const townBox = x => `<label class="check"><input type="checkbox" name="town" value="${x.id}"><span>${esc(x[LANG])}${x.sub ? `<small>${esc(x.sub[LANG])}</small>` : ""}</span><span class="cnt" data-tcnt="${x.id}"></span></label>`;
+  const minis = k => `<div class="minirow"><button type="button" class="mini" data-all="${k}">${esc(t().selAll)}</button><button type="button" class="mini" data-none="${k}">${esc(t().selNone)}</button></div>`;
+  app.innerHTML = `${backHtml()}
+    <div class="cathead">
+      <div class="ico" style="background:var(--indigo)">${PRINTER_ICON}</div>
+      <div><h1>${esc(t().choosePrint)}</h1><p>${esc(t().chooseSub)}</p></div>
+      <button type="button" class="bigspeak" id="prSpeak" aria-label="${esc(t().listen)}">${ui("speaker")}</button>
+    </div>
+    <section class="pick" aria-labelledby="st1"><h2 id="st1">${esc(t().step1)}</h2><p class="hint">${esc(t().step1hint)}</p>${minis("topic")}<div class="checks">${topicsAll.map(topicBox).join("")}</div></section>
+    <section class="pick" aria-labelledby="st2"><h2 id="st2">${esc(t().step2)}</h2><p class="hint">${esc(t().step2hint)}</p>${minis("town")}<div class="checks">${TOWNS.map(townBox).join("")}</div></section>
+    <div class="printbar"><span class="pcount" id="pcount" role="status" aria-live="polite"></span>
+      <button type="button" class="tool print" id="printNow">${ui("printer")}<span>${esc(t().printNow)}</span></button></div>
+    <h2 class="preview-h">${esc(t().preview)}</h2>
+    <div class="paper" id="preview"></div>
+    <p class="skipnote" id="skipnote"></p>`;
+  document.title = t().choosePrint + " - " + t().brand + " Norman";
+  const boxes = name => Array.from(app.querySelectorAll(`input[name="${name}"]`));
+  boxes("topic").forEach(x => { x.checked = printSel.topics.includes(x.value); });
+  boxes("town").forEach(x => { x.checked = printSel.towns.includes(x.value); });
+  function sync(){
+    printSel.topics = boxes("topic").filter(x => x.checked).map(x => x.value);
+    printSel.towns = boxes("town").filter(x => x.checked).map(x => x.value);
+    app.querySelectorAll(".check").forEach(l => l.classList.toggle("on", l.querySelector("input").checked));
+    topicsAll.forEach(id => { $(`[data-cnt="${id}"]`).textContent = selectedItems(id, printSel.towns).length; });
+    TOWNS.forEach(x => {
+      const n = printSel.topics.reduce((s,id) => s + (id === IMM ? 0 : topicItems(id).filter(it => itemTown(it) === x.id).length), 0);
+      $(`[data-tcnt="${x.id}"]`).textContent = printSel.topics.length ? n : "";
+    });
+    const doc = printDocHtml(printSel.topics, printSel.towns);
+    const total = printSel.topics.reduce((s,id) => s + selectedItems(id, printSel.towns).length, 0);
+    const btn = $("#printNow");
+    btn.disabled = !total;
+    $("#pcount").textContent = printSel.topics.length ? t().willPrint(total) : t().pickOne;
+    $("#preview").innerHTML = printSel.topics.length ? doc.html : "";
+    $("#preview").hidden = !printSel.topics.length;
+    const skipped = printSel.topics.filter(id => !doc.shown.includes(id));
+    $("#skipnote").textContent = skipped.length ? t().skipped + skipped.map(topicLabel).join(", ") : "";
+    const h = "#/print/" + (printSel.topics.join(",") || "-") + "/" + (printSel.towns.join(",") || "-");
+    try{ history.replaceState(null, "", h); }catch(e){}
+  }
+  app.querySelectorAll('input[type="checkbox"]').forEach(x => x.addEventListener("change", sync));
+  app.querySelectorAll("[data-all],[data-none]").forEach(b => b.addEventListener("click", () => {
+    const on = !!b.dataset.all; boxes(b.dataset.all || b.dataset.none).forEach(x => { x.checked = on; }); sync();
+  }));
+  $("#printNow").addEventListener("click", () => { if (printSel.topics.length) printTable(printSel.topics, printSel.towns); });
+  $("#prSpeak").addEventListener("click", e => speak(t().choosePrint + ". " + t().chooseSub, e.currentTarget));
+  if (!canSpeak) $("#prSpeak").hidden = true;
+  $("#backBtn").addEventListener("click", () => { if (VOICE) speak(t().back, null); });
+  sync();
+  app.focus({preventScroll:true}); window.scrollTo(0,0);
+}
+
+/* ===================== suggest a missing place ===================== */
+function suggestView(){
+  stopSpeech();
+  const opt = `<span class="opt">${esc(t().fOpt)}</span>`;
+  app.innerHTML = `${backHtml()}
+    <div class="cathead">
+      <div class="ico" style="background:var(--sms)">${svg('<path fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" d="M32 12v40M12 32h40"/>')}</div>
+      <div><h1>${esc(t().suggestTitle)}</h1><p>${esc(t().suggestSub)}</p></div>
+      <button type="button" class="bigspeak" id="sgSpeak" aria-label="${esc(t().listen)}">${ui("speaker")}</button>
+    </div>
+    <form class="sform" id="sform" novalidate>
+      <label>${esc(t().fName)} <span class="opt">${esc(t().fReq)}</span><input name="place" required autocomplete="off"></label>
+      <label>${esc(t().fTopic)}<select name="topic"><option value="">${esc(t().fTopicAny)}</option>${CATS.map(c => `<option value="${esc(c.en.label)}">${esc(c[LANG].label)}</option>`).join("")}</select></label>
+      <div class="two">
+        <label>${esc(t().fAddr)} ${opt}<input name="address" autocomplete="off"></label>
+        <label>${esc(t().fPhone)} ${opt}<input name="phone" type="tel" autocomplete="off"></label>
+      </div>
+      <label>${esc(t().fWeb)} ${opt}<input name="website" autocomplete="off" inputmode="url"></label>
+      <label>${esc(t().fHours)} ${opt}<textarea name="notes"></textarea></label>
+      <div class="two">
+        <label>${esc(t().fYou)} <span class="opt">${esc(t().fOptional)}</span><input name="yourname" autocomplete="name"></label>
+        <label>${esc(t().fContact)} <span class="opt">${esc(t().fOptional)}</span><input name="contact" autocomplete="email"></label>
+      </div>
+      <label class="hp" aria-hidden="true">Leave this empty<input type="checkbox" name="botcheck" tabindex="-1"></label>
+      <div id="fmsg" role="status" aria-live="polite"></div>
+      <button type="submit" class="tool print send" id="fsend">${ui("sms")}<span>${esc(t().fSend)}</span></button>
+      <p class="privacy">${esc(t().fPrivacy)}</p>
+    </form>`;
+  document.title = t().suggestTitle + " - " + t().brand + " Norman";
+  const form = $("#sform"), msg = $("#fmsg"), btn = $("#fsend");
+  const say = (text, ok) => { msg.className = "fmsg " + (ok ? "ok" : "err"); msg.textContent = text; msg.scrollIntoView({block:"center", behavior:"smooth"}); };
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = form.elements, v = k => f[k].value.trim();
+    if (!v("place")){ say(t().fNeedName, false); f.place.focus(); return; }
+    if (f.botcheck.checked){ form.reset(); say(t().fThanks, true); return; }
+    if (!SUGGEST_FORM_KEY){ say(t().fNotSet, false); return; }
+    btn.disabled = true; btn.querySelector("span").textContent = t().fSending;
+    const data = {
+      access_key: SUGGEST_FORM_KEY,
+      subject: "Helping Neighbors Norman - missing place: " + v("place"),
+      from_name: "Helping Neighbors Norman website",
+      "Place name": v("place"), "Kind of help": v("topic") || "Not sure",
+      "Address or town": v("address"), "Phone": v("phone"), "Website": v("website"),
+      "Hours and notes": v("notes"), "Sent by": v("yourname"), "Their phone or email": v("contact"),
+      "Site language": LANG === "es" ? "Spanish" : "English"
+    };
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("contact"))) data.email = v("contact");   // lets you hit Reply
+    try{
+      const r = await fetch("https://api.web3forms.com/submit", { method:"POST", headers:{ "Content-Type":"application/json", Accept:"application/json" }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.success){ form.reset(); say(t().fThanks, true); }
+      else say(t().fError, false);
+    }catch(err){ say(t().fError, false); }
+    btn.disabled = false; btn.querySelector("span").textContent = t().fSend;
+  });
+  $("#sgSpeak").addEventListener("click", e => speak(t().suggestSpoken, e.currentTarget));
+  if (!canSpeak) $("#sgSpeak").hidden = true;
+  $("#backBtn").addEventListener("click", () => { if (VOICE) speak(t().back, null); });
+  app.focus({preventScroll:true}); window.scrollTo(0,0);
 }
 
 /* ===================== chrome ===================== */
@@ -1052,6 +1492,8 @@ function route(){
   else if (kind === "c" && arg === "detained") detainedView();
   else if (kind === "c") categoryView(arg);
   else if (kind === "s" && arg) searchView(arg);
+  else if (kind === "print") printView(rest[0], rest[1]);
+  else if (kind === "suggest") suggestView();
   else { homeView(); window.scrollTo(0,0); }
 }
 window.addEventListener("hashchange", route);
