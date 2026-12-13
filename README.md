@@ -115,7 +115,7 @@ Venezuela has no confirmed working consulate in the United States, so that card 
 
 The site's email, info@helping-neighbors.org, is only for updates to the list (new places and corrections). The site says everywhere it appears that messages are not answered and that people who need help should call 211. The email is info@helping-neighbors.org (`CONTACT_EMAIL` near the top of the script in `index.html`). It is shown in the page footer, on the form page, and in the box at the top of every printout and PDF.
 
-People can send a new place or a correction to an existing listing. Right now, tapping Send opens the person's own email app with the message filled in and addressed to info@helping-neighbors.org; they tap Send there. To have the form send by itself instead (better for people who don't use an email app on their phone), set up Web3Forms as below, using info@helping-neighbors.org as the email.
+People can send a new place or a correction to an existing listing. The form sends by itself through Web3Forms (the Access Key is already in `SUGGEST_FORM_KEY`), so no email app opens. Messages go to the inbox of the Web3Forms account that made the key; to change that inbox, change it in your Web3Forms account or make a new key and paste it in. If the key is ever removed, Send falls back to opening the person's email app, addressed to info@helping-neighbors.org.
 
 The form emails each suggestion to you through Web3Forms, a free service for sites like this one that have no server
 (up to 250 a month on the free plan). Your email address is never on the site. To turn it on:
