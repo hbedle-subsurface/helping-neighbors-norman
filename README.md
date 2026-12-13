@@ -40,6 +40,7 @@ To get better voices on a device:
 | `data.js` | All listings, in Spanish and English side by side. **This is the file you edit to update the list.** |
 | `detained.js` | The "Si detienen a alguien" section (steps, consulates, links) in Spanish and English. **Needs review by an immigration attorney before the site is public.** |
 | `fcc-logo.jpeg` | Church logo shown in the footer |
+| `helping-neighbors-flyer.pdf` | The one-page flyer (English and Spanish) that advertises the site, for offices, clinics, schools and churches to print and post. The home page's "Help spread the word" box links to it. To update it, export the flyer design as a PDF and replace this file, keeping the same name |
 | `logo.svg` | The Helping Neighbors logo (indigo heart with a white house and red door), as a sharp vector file with a see-through background. Used as the browser-tab icon; the header shows the same drawing inside a white circle. Use this file for flyers and print, at any size |
 | `apple-touch-icon.png` | The logo as the icon when someone adds the site to their phone's home screen |
 | `logo-share.png` | The picture that shows up when someone sends a link to the site by text, WhatsApp or email |
@@ -92,7 +93,7 @@ The language help sheets (Farsi, Pashto, Vietnamese, Chinese) still print the ol
 
 ## Credits
 
-Thank you to Martie Buzzard and everyone who gathered this information and keeps it up to date. The thanks appear in the footer of the page (in `index.html`, under `thanks`).
+Thank you to everyone who helps us gather this information and keep it up to date. The thanks appear in the footer of the page (in `index.html`, under `thanks`).
 
 ## The "Si detienen a alguien" section
 
@@ -106,7 +107,7 @@ three steps to get ready ahead of time, and a list of trusted sites (ILRC red ca
 ImmigrationLawHelp.org, the Justice Department's free-lawyer list, the ICE locator and its Spanish guide, USAGov en español).
 Each link says which languages it offers.
 
-Martie (or an immigration attorney, for example at Catholic Charities) should review it before the site goes public.
+An immigration attorney (for example at Catholic Charities) should review it before the site goes public.
 Check the links every few months.
 Edit `detained.js` to change any wording. Consulate numbers should be confirmed by phone.
 Venezuela has no confirmed working consulate in the United States, so that card points to a lawyer.

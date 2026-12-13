@@ -275,6 +275,10 @@ h3.group{font-size:19px;margin:18px 0 8px;color:var(--indigo)}
 .home-side{display:grid;gap:14px;align-content:start}
 .home-side .tools,.home-side .langs,.home-side .sos{margin:0}
 .home-side .sharebar{margin-top:0}
+.flyerbox{margin-top:16px;background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;display:grid;gap:8px}
+.flyerbox h2{margin:0;font-size:20px;color:var(--indigo)}
+.flyerbox p{margin:0;font-size:17px;color:var(--ink-soft)}
+.flyerbox .tool{margin:0}
 .tile.alltile{text-decoration:none;flex-direction:row;min-height:84px}
 .tile.alltile svg{width:48px;height:48px}
 main:focus{outline:none}
@@ -470,6 +474,8 @@ const SUGGEST_FORM_KEY = "5dd3e44c-6e9e-4cd1-9060-37ba44e1d53d";
 const CONTACT_EMAIL = "info@helping-neighbors.org";
 /* McFarlin UMC keeps the most up-to-date full community resource list (a PDF they update often).
    We link to their page, not the PDF itself, because the PDF's address changes with each update. */
+/* The printable flyer that advertises the site (English and Spanish on one page). */
+const FLYER_PDF = "helping-neighbors-flyer.pdf";
 const MCFARLIN_LIST = "https://mcfarlinumc.org/missions/if-you-need-help/";
 const store = {
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
@@ -496,11 +502,11 @@ const T = {
     sosTitle:"En una emergencia", s911:"Emergencia", s911d:"Policía, bomberos, ambulancia",
     s988:"Crisis emocional", s988d:"Llame o mande texto. Oprima 2 para español.",
     s211:"Buscar ayuda", s211d:"Línea 211: le ayudan a encontrar servicios",
-    shareSite:"Enviar esta página por WhatsApp", other:"Otros",
+    shareSite:"Enviar esta página por WhatsApp", flyerHead:"Ayude a correr la voz", flyerText:"Imprima nuestro volante para ponerlo en su oficina, clínica, escuela o iglesia.", flyerBtn:"Descargar el volante (PDF)", other:"Otros",
     proj:"Un proyecto de First Congregational Church of Norman, UCC",
     foot1:"Comuníquese con cada grupo para confirmar los horarios y requisitos.",
     foot2:"Lista revisada en diciembre de 2026.",
-    thanks:"Gracias a Martie Buzzard y a todas las personas que reunieron esta información y la mantienen al día.",
+    thanks:"Gracias a todas las personas que nos ayudan a reunir esta información y a mantenerla al día.",
     spokenIntro:"¿Qué ayuda necesita? Toque una imagen. Las imágenes son: ",
     copied:"Copiado", noMic:"Su teléfono no permite hablar aquí. Escriba la palabra.",
     spokenCount:n=>n+(n===1?" lugar.":" lugares."), via:"Vecinos que Ayudan - Norman",
@@ -547,11 +553,11 @@ const T = {
     sosTitle:"In an emergency", s911:"Emergency", s911d:"Police, fire, ambulance",
     s988:"Emotional crisis", s988d:"Call or text. Press 2 for Spanish.",
     s211:"Find help", s211d:"Dial 211: they help you find services",
-    shareSite:"Send this page on WhatsApp", other:"Other",
+    shareSite:"Send this page on WhatsApp", flyerHead:"Help spread the word", flyerText:"Print our flyer to post at your office, clinic, school or church.", flyerBtn:"Download the flyer (PDF)", other:"Other",
     proj:"A project of First Congregational Church of Norman, UCC",
     foot1:"Please contact each group to confirm hours and rules.",
     foot2:"List reviewed December 2026.",
-    thanks:"Thank you to Martie Buzzard and everyone who gathered this information and keeps it up to date.",
+    thanks:"Thank you to everyone who helps us gather this information and keep it up to date.",
     spokenIntro:"What help do you need? Tap a picture. The pictures are: ",
     copied:"Copied", noMic:"Your phone does not allow speaking here. Please type the word.",
     spokenCount:n=>n+(n===1?" place.":" places."), via:"Helping Neighbors Norman",
@@ -1104,6 +1110,8 @@ function homeView(){
       </div>
     </section>
     ${sharePairHtml("shareSite", t().shareSite, t().shareSiteText)}
+    <div class="flyerbox"><h2>${esc(t().flyerHead)}</h2><p>${esc(t().flyerText)}</p>
+      <a class="tool" href="${FLYER_PDF}" target="_blank" rel="noopener">${ui("download")}<span>${esc(t().flyerBtn)}</span></a></div>
     </aside></div>`;
   document.title = t().brand + " Norman";
 
