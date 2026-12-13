@@ -17,7 +17,7 @@ A project of First Congregational Church of Norman, UCC.
 - Tap the speaker on any listing to hear its name, address, hours and phone number read in Spanish.
 - Tap Llamar to call, Mapa for directions, Sitio web for the website (when we have one), or **Text** or **WhatsApp** to send the listing to someone. Text opens the phone's own Messages app (iPhone or Android) with the listing filled in; the person picks who to send it to. On a Windows computer, which usually cannot send texts, the listing is copied so it can be pasted into an email.
 - Tap **McFarlin UMC's full Community Resource List** (home page and whole-list page) to open McFarlin United Methodist Church's page with their full list, which they update often. It is also printed in the box at the top of every printout and PDF. The address is `MCFARLIN_LIST` near the top of the script in `index.html`.
-- Tap **Suggest a missing place / Avísenos de un lugar que falta** to send us a place that is not on the list. It is emailed to the team without showing anyone's email address (see "The Suggest a missing place form" below).
+- Tap **Add a place or fix a listing / Agregar un lugar o corregir datos** to send a place that is not on the list, or a correction (see "The Add a place or fix a listing form" below).
 - Tap 911, 988 or 211 at the bottom of the home page.
 - Tap a language button (فارسی, پښتو, Tiếng Việt, 中文) for a one-page help sheet in that language.
 - Type or speak a word to search (the microphone shows only on phones that support it).
@@ -61,7 +61,7 @@ Open `data.js`. Each listing looks like this:
 - `d` details: hours and rules, English and Spanish
 - `cats` which picture buttons it appears under: food, shelter, health, money, mental, general, children, clothing, transport, seniors, newcomers, pets
 - `t` the town, used by "Choose what to print": `norman`, `east` (East Norman, Noble & Lexington), `moore` (Moore & south OKC), `okc` (Oklahoma City), `other` (Blanchard, Newcastle, Texas) or `any` (no street address: phone lines, online help, or groups that serve the whole area). These were filled in from each address, area subheading and name; please correct any that are wrong. A new listing without `t` is sorted by its address
-- `g` the area subheading (on the "New to the U.S." page the subheadings are: Immigration legal help, Support groups and information, English classes and schools, Places of worship in other languages)
+- `g` the subheading inside a topic (on the "New to the U.S." page: Immigration legal help, Support groups and information, English classes and schools, Places of worship in other languages; on Rent and bills: Rent & utilities, Free tax help). Subheadings are only used on those two pages, so a listing's subheading never shows up in its other topics. Food & meals is grouped by `t` (town) instead, so every food listing gets a town heading and none lands under "Other"
 - Listings can be in any order in `data.js`: the site always shows them A to Z
 
 Change the English and Spanish text together so the two stay in step.
@@ -92,7 +92,7 @@ The language help sheets (Farsi, Pashto, Vietnamese, Chinese) still print the ol
 
 ## Credits
 
-Thank you to Mary Sallee, Martie Buzzard and everyone who gathered this information and keeps it up to date. The thanks appear in the footer of the page (in `index.html`, under `thanks`).
+Thank you to Martie Buzzard and everyone who gathered this information and keeps it up to date. The thanks appear in the footer of the page (in `index.html`, under `thanks`).
 
 ## The "Si detienen a alguien" section
 
@@ -111,7 +111,11 @@ Check the links every few months.
 Edit `detained.js` to change any wording. Consulate numbers should be confirmed by phone.
 Venezuela has no confirmed working consulate in the United States, so that card points to a lawyer.
 
-## The "Suggest a missing place" form
+## The "Add a place or fix a listing" form and the contact email
+
+The site's email, info@helping-neighbors.org, is only for updates to the list (new places and corrections). The site says everywhere it appears that messages are not answered and that people who need help should call 211. The email is info@helping-neighbors.org (`CONTACT_EMAIL` near the top of the script in `index.html`). It is shown in the page footer, on the form page, and in the box at the top of every printout and PDF.
+
+People can send a new place or a correction to an existing listing. Right now, tapping Send opens the person's own email app with the message filled in and addressed to info@helping-neighbors.org; they tap Send there. To have the form send by itself instead (better for people who don't use an email app on their phone), set up Web3Forms as below, using info@helping-neighbors.org as the email.
 
 The form emails each suggestion to you through Web3Forms, a free service for sites like this one that have no server
 (up to 250 a month on the free plan). Your email address is never on the site. To turn it on:
@@ -120,13 +124,12 @@ The form emails each suggestion to you through Web3Forms, a free service for sit
 2. Web3Forms emails you an Access Key (a long code).
 3. Open `index.html`, find `const SUGGEST_FORM_KEY = "";` near the top of the script, and paste the key between the quotes.
 
-The key is safe to have in public code: it can only send email to you. Until the key is added, the form shows
-"This form is not turned on yet." If the person types an email address in the last box, you can just hit Reply.
+The key is safe to have in public code: it can only send email to you. Until the key is added, the form opens the person's email app instead (see above).
 
 ## Privacy
 
 There are no visitor counters or analytics on this site on purpose. Nothing a person types or taps is saved or sent anywhere,
-except what someone chooses to send with the "Suggest a missing place" form, which goes only to the team's email.
+except what someone chooses to send with the "Add a place or fix a listing" form, which goes only to info@helping-neighbors.org.
 The only thing kept in the browser is the language and the voice on/off setting.
 
 ## Sharing

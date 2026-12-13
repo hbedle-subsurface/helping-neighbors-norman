@@ -252,6 +252,9 @@ h3.group{font-size:19px;margin:18px 0 8px;color:var(--indigo)}
 .sform label{display:block;font-weight:700;font-size:19px}
 .sform input,.sform select,.sform textarea{display:block;width:100%;margin-top:6px;border:2px solid var(--line);border-radius:12px;padding:12px;font-size:19px;background:#fff}
 .sform textarea{min-height:110px;resize:vertical}
+.sform textarea,.sform input,.sform select{font-family:inherit}
+.sform .check{display:flex}
+.sform .check input{display:block;width:30px;height:30px;margin:0;padding:0;border:0}
 .sform input:focus,.sform select:focus,.sform textarea:focus{border-color:var(--indigo);outline:none}
 .sform .two{display:grid;gap:14px}
 @media (min-width:620px){.sform .two{grid-template-columns:1fr 1fr}}
@@ -435,6 +438,7 @@ main:focus{outline:none}
       <p class="proj" id="projLine"></p>
       <p id="footNote1"></p>
       <p id="footNote2"></p>
+      <p id="contactLine"></p>
       <p id="thanks"></p>
     </div>
   </div>
@@ -450,12 +454,16 @@ main:focus{outline:none}
 
 /* ===================== settings ===================== */
 const SITE = "https://helping-neighbors.org/";
-/* "Suggest a missing place" form. Submissions are emailed to you by Web3Forms (free),
+/* "Add a place or fix a listing" form. Submissions are emailed to you by Web3Forms (free),
    so your email address never appears on the site. To turn it on: go to
    https://web3forms.com, type the email address that should get the suggestions,
    and they will email you an Access Key. Paste that key between the quotes below.
+   Use info@helping-neighbors.org as the email there, so suggestions arrive in that inbox.
+   Until a key is added, the Send button opens the person's own email app with the message
+   filled in, addressed to CONTACT_EMAIL.
    (The key is safe to have in public code: it can only send email to you.) */
 const SUGGEST_FORM_KEY = "";
+const CONTACT_EMAIL = "info@helping-neighbors.org";
 /* McFarlin UMC keeps the most up-to-date full community resource list (a PDF they update often).
    We link to their page, not the PDF itself, because the PDF's address changes with each update. */
 const MCFARLIN_LIST = "https://mcfarlinumc.org/missions/if-you-need-help/";
@@ -488,7 +496,7 @@ const T = {
     proj:"Un proyecto de First Congregational Church of Norman, UCC",
     foot1:"Los horarios y las reglas cambian. Llame antes de ir.",
     foot2:"Lista revisada en octubre de 2026.",
-    thanks:"Gracias a Mary Sallee, a Martie Buzzard y a todas las personas que reunieron esta información y la mantienen al día.",
+    thanks:"Gracias a Martie Buzzard y a todas las personas que reunieron esta información y la mantienen al día.",
     spokenIntro:"¿Qué ayuda necesita? Toque una imagen. Las imágenes son: ",
     copied:"Copiado", noMic:"Su teléfono no permite hablar aquí. Escriba la palabra.",
     spokenCount:n=>n+(n===1?" lugar.":" lugares."), via:"Vecinos que Ayudan - Norman",
@@ -509,16 +517,16 @@ const T = {
     docShowing:"Esta hoja muestra: ", docOnly:"Solo en: ", updated:"Actualizada en noviembre de 2026",
     immTitle:"Inmigración: consulados e información de la corte",
     immNote:"Las reglas de inmigración cambian seguido. Para ayuda legal, vea los abogados de inmigración en la sección \"Recién llegados a Estados Unidos\".",
-    mcfarlin:"Lista completa de recursos de McFarlin UMC", mcfarlinSub:"La lista más al día · en inglés · abre su sitio web", mcfarlinDoc:"Lista completa y más al día (en inglés), de McFarlin UMC: ", suggestBtn:"Avísenos de un lugar que falta", suggestTitle:"¿Falta un lugar en la lista?",
-    suggestSub:"Si conoce un lugar que ayuda a la gente y no está en esta lista, cuéntenos aquí. Lo vamos a revisar y agregar.",
+    mcfarlin:"Lista completa de recursos de McFarlin UMC", mcfarlinSub:"La lista más al día · en inglés · abre su sitio web", mcfarlinDoc:"Lista completa y más al día (en inglés), de McFarlin UMC: ", suggestBtn:"Agregar un lugar o corregir datos", suggestTitle:"Agregar un lugar o corregir datos",
+    suggestSub:"¿Conoce un lugar que ayuda a la gente y no está en la lista? ¿O vio un horario, teléfono o dirección que cambió? Avísenos aquí para que la lista esté al día. Leemos todos los mensajes, pero no podemos responder ni ayudar con casos personales. Si necesita ayuda ahora, llame al 211.", fKind:"¿De qué se trata?", fKindNew:"Un lugar nuevo para la lista", fKindFix:"Una corrección a un lugar de la lista", fNameFix:"Nombre del lugar", fWhatFix:"¿Qué hay que corregir?", contactLine:"¿Falta un lugar o hay un error en la lista? Mande el cambio a ", contactOr:" o use el formulario. Este correo es solo para cambios a la lista: no se responden preguntas ni pedidos de ayuda. Para ayuda, llame al 211.", fMailOpened:"Se debería abrir su aplicación de correo con su mensaje. Toque Enviar allí. No vamos a responder. Si no se abrió nada, mande el cambio a ", docContact:"¿Falta un lugar o hay un error? Mande el cambio (no se responden mensajes) a ",
     fName:"Nombre del lugar", fReq:"(obligatorio)", fOpt:"(si lo sabe)", fOptional:"(opcional)", fTopic:"¿Qué tipo de ayuda da?", fTopicAny:"No estoy seguro/a",
     fAddr:"Dirección o pueblo", fPhone:"Teléfono", fWeb:"Sitio web", fHours:"Horario y cualquier otra cosa que debamos saber",
     fYou:"Su nombre", fContact:"Su teléfono o correo, por si tenemos una pregunta", fSend:"Enviar", fSending:"Enviando…",
-    fThanks:"¡Gracias! Lo recibimos. Lo vamos a revisar y agregar a la lista.",
+    fThanks:"¡Gracias! Lo recibimos y vamos a actualizar la lista. No vamos a responder este mensaje.",
     fError:"Lo sentimos, no se pudo enviar. Por favor intente otra vez en unos minutos.",
     fNotSet:"Este formulario todavía no está activado.", fNeedName:"Escriba el nombre del lugar.",
-    fPrivacy:"Lo que escriba aquí se manda solamente al equipo de Vecinos que Ayudan. No se publica.",
-    suggestSpoken:"¿Falta un lugar en la lista? Escriba el nombre del lugar y lo que sepa. Luego toque Enviar."
+    fPrivacy:"Solo para cambios a la lista: no se responden los mensajes. Lo que escriba no se publica. También puede mandar cambios a ",
+    suggestSpoken:"Aquí puede avisarnos de un lugar que falta o de algo que hay que corregir en la lista. No vamos a responder. Si necesita ayuda ahora, llame al 2 1 1."
   },
   en:{
     otherLangs:"Help sheets in other languages · Hojas de ayuda en otros idiomas", moreOptions:"More options",
@@ -539,7 +547,7 @@ const T = {
     proj:"A project of First Congregational Church of Norman, UCC",
     foot1:"Hours and rules change. Please call before you go.",
     foot2:"List reviewed October 2026.",
-    thanks:"Thank you to Mary Sallee, Martie Buzzard and everyone who gathered this information and keeps it up to date.",
+    thanks:"Thank you to Martie Buzzard and everyone who gathered this information and keeps it up to date.",
     spokenIntro:"What help do you need? Tap a picture. The pictures are: ",
     copied:"Copied", noMic:"Your phone does not allow speaking here. Please type the word.",
     spokenCount:n=>n+(n===1?" place.":" places."), via:"Helping Neighbors Norman",
@@ -560,16 +568,16 @@ const T = {
     docShowing:"This copy shows: ", docOnly:"Only in: ", updated:"Updated November 2026",
     immTitle:"Immigration: consulates and court information",
     immNote:"Immigration rules change often. For legal help, see the immigration lawyers listed under \"New to the U.S.\"",
-    mcfarlin:"McFarlin UMC's full Community Resource List", mcfarlinSub:"The most up-to-date list · opens their website", mcfarlinDoc:"Full, most up-to-date list from McFarlin UMC: ", suggestBtn:"Suggest a missing place", suggestTitle:"Is a place missing from the list?",
-    suggestSub:"If you know a place that helps people and it is not on this list, tell us here. We will check it and add it.",
+    mcfarlin:"McFarlin UMC's full Community Resource List", mcfarlinSub:"The most up-to-date list · opens their website", mcfarlinDoc:"Full, most up-to-date list from McFarlin UMC: ", suggestBtn:"Add a place or fix a listing", suggestTitle:"Add a place or fix a listing",
+    suggestSub:"Know a place that helps people and is not on the list? Or saw hours, a phone number or an address that changed? Tell us here so the list stays up to date. We read every update, but we cannot reply or help with personal requests. If you need help now, call 211.", fKind:"What is this about?", fKindNew:"A new place for the list", fKindFix:"A correction to a place on the list", fNameFix:"Name of the place", fWhatFix:"What needs to be fixed?", contactLine:"Missing place or a mistake on the list? Send the update to ", contactOr:" or use the form. This email is only for updates to the list: we do not answer questions or requests for help. For help, call 211.", fMailOpened:"Your email app should open with your message. Tap Send there. You will not get a reply. If nothing opened, send the update to ", docContact:"Missing place or a mistake? Send updates (no replies) to ",
     fName:"Name of the place", fReq:"(required)", fOpt:"(if you know it)", fOptional:"(optional)", fTopic:"What kind of help do they give?", fTopicAny:"Not sure",
     fAddr:"Address or town", fPhone:"Phone", fWeb:"Website", fHours:"Hours and anything else we should know",
     fYou:"Your name", fContact:"Your phone or email, in case we have a question", fSend:"Send", fSending:"Sending…",
-    fThanks:"Thank you! We got it. We will check it and add it to the list.",
+    fThanks:"Thank you! We got it and will update the list. You will not get a reply.",
     fError:"Sorry, it did not send. Please try again in a few minutes.",
     fNotSet:"This form is not turned on yet.", fNeedName:"Please type the name of the place.",
-    fPrivacy:"What you type here goes only to the Helping Neighbors team. It is not posted anywhere.",
-    suggestSpoken:"Is a place missing from the list? Type the name of the place and anything you know. Then tap Send."
+    fPrivacy:"For updates to the list only: messages are not answered. What you type is not posted anywhere. You can also send updates to ",
+    suggestSpoken:"Here you can tell us about a missing place or something to fix on the list. You will not get a reply. If you need help now, call 2 1 1."
   }
 };
 const t = () => T[LANG];
@@ -641,11 +649,18 @@ const webHref = w => /^https?:/.test(w) ? w : "https://" + w;
 /* ---- alphabetical order ----
    Every list on the site is shown A to Z by the name shown in the current language.
    A leading "The" is skipped (The Mission is under M), as in a phone book.
-   Area subheadings (Norman, Moore...) keep the order they first appear in data.js,
-   with listings that have no subheading ("Other") last. */
+   Food is grouped by town (each listing's "t"), so every food listing has a heading and
+   none ends up under "Other". Other topics use the "g" subheading, in the order the
+   subheadings first appear in data.js, with listings that have none ("Other") last. */
+const TOWN_GROUPED = ["food"];
+const G_GROUPED = ["money", "newcomers"];   // the only topics that use the "g" subheadings
 const sortKey = it => norm(itemName(it)).replace(/^["'“«\s]+/,"").replace(/^(the|el|la|los|las)\s+/,"");
 const byName = (a,b) => sortKey(a).localeCompare(sortKey(b), LANG, {numeric:true, sensitivity:"base"});
-function groupList(list){
+function groupList(list, catId){
+  if (TOWN_GROUPED.includes(catId)){
+    return TOWNS.map(x => ({ g: x[LANG], items: list.filter(it => itemTown(it) === x.id).sort(byName) })).filter(gr => gr.items.length);
+  }
+  if (!G_GROUPED.includes(catId)) return [{ g: "", items: list.slice().sort(byName) }];
   const order = [], seen = {};
   list.forEach(it => { const g = itemGroup(it); if (!(g in seen)){ seen[g] = []; order.push(g); } seen[g].push(it); });
   if ("" in seen && order.length > 1){ order.splice(order.indexOf(""),1); order.push(""); }
@@ -993,7 +1008,7 @@ function printDocHtml(topics, towns){
     const list = selectedItems(id, towns);
     if (!list.length) return;
     shown.push(id);
-    const groups = id === IMM ? [{ g:"", items:list }] : groupList(list);
+    const groups = id === IMM ? [{ g:"", items:list }] : groupList(list, id);
     const body = groups.map(gr => (groups.length > 1 ? `<tr class="pd-g"><td colspan="4">${esc(gr.g)}</td></tr>` : "") + gr.items.map(rowHtml).join("")).join("");
     secs.push(`<section class="pd-sec"><h2>${esc(topicLabel(id))}</h2>${id === IMM ? `<p class="pd-note">${esc(t().immNote)}</p>` : ""}
       <table><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
@@ -1007,7 +1022,7 @@ function printDocHtml(topics, towns){
   const site = siteLink("").replace(/^https:\/\//,"").replace(/\/$/,"");
   return { shown, html: `<div class="pdoc" lang="${LANG}">
     <h1>${esc(t().docTitle)}</h1><p class="pd-sub">${esc(t().docSub)}</p>
-    <div class="pd-box"><p><b>${esc(t().docBox1)}</b></p><p>${esc(t().docBox2)}</p><p>${esc(t().docBox3)}${esc(site)}</p><p>${esc(t().mcfarlinDoc)}${esc(MCFARLIN_LIST.replace(/^https:\/\//,"").replace(/\/$/,""))}</p><p>${esc(t().updated)}</p></div>
+    <div class="pd-box"><p><b>${esc(t().docBox1)}</b></p><p>${esc(t().docBox2)}</p><p>${esc(t().docBox3)}${esc(site)}</p><p>${esc(t().docContact)}${CONTACT_EMAIL}</p><p>${esc(t().mcfarlinDoc)}${esc(MCFARLIN_LIST.replace(/^https:\/\//,"").replace(/\/$/,""))}</p><p>${esc(t().updated)}</p></div>
     ${sel}${index}${secs.join("")}</div>` };
 }
 /* Fill the hidden print area and switch the page to landscape. Used by the print buttons and by build-pdfs.js. */
@@ -1161,7 +1176,7 @@ function categoryView(id){
   stopSpeech();
   const c = catById[id]; if (!c){ location.hash = "#/"; return; }
   const list = ITEMS.filter(it => it.cats.includes(id));
-  const body = groupedCards(list, "h2");
+  const body = groupedCards(list, "h2", id);
   app.innerHTML = `${backHtml()}${printHead(c[LANG].label || c[LANG].short)}
     <div class="cathead">
       <div class="ico" style="background:${c.color}">${catIcon(id)}</div>
@@ -1182,8 +1197,8 @@ function categoryView(id){
   app.focus({preventScroll:true}); window.scrollTo(0,0);
 }
 
-function groupedCards(list, H){
-  const groups = groupList(list);
+function groupedCards(list, H, catId){
+  const groups = groupList(list, catId);
   return groups.map(gr => (groups.length > 1 ? `<${H} class="group">${esc(gr.g)}</${H}>` : "") + gr.items.map(it => cardHtml(it,false)).join("")).join("");
 }
 function allView(){
@@ -1195,7 +1210,7 @@ function allView(){
     return `<section class="allsec" id="all-${c.id}">
       <div class="allhead" style="background:${c.color}"><div class="aico">${catIcon(c.id)}</div><h2>${esc(c[LANG].short)} <span style="font-weight:400;font-size:17px">(${list.length})</span></h2>
         <button type="button" class="tool" data-print="part" data-cat="${c.id}">${ui("printer")}<span>${esc(t().printPart)}</span></button></div>
-      <div class="cards-wrap">${groupedCards(list, "h3")}</div></section>`;
+      <div class="cards-wrap">${groupedCards(list, "h3", c.id)}</div></section>`;
   }).join("");
   app.innerHTML = `${backHtml()}${printHead(t().allTitle)}
     <div class="cathead">
@@ -1227,18 +1242,24 @@ function searchItems(q){
   const tokens = norm(q).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.has(w)).map(w => w.replace(/(es|s)$/,""));
   if (!tokens.length) return [];
   const catHay = {}; CATS.forEach(c => { catHay[c.id] = norm(c.es.kw + " " + c.en.kw + " " + c.es.label + " " + c.en.label); });
-  const direct = [], viaCat = [];
+  /* Scoring, per search word: the word is in the listing's name = 8; the listing is filed under a topic
+     that word describes (doctor -> Health) = 3; the word only appears in the address or description = 1.
+     So "doctor" lists health places first, and Meals on Wheels (whose description says "doctor referral")
+     comes after them instead of at the top. */
+  const found = [];
   ITEMS.forEach(it => {
-    const hay = norm([it.n, it.ns, it.a, it.as, it.d && it.d.en, it.d && it.d.es, it.g && it.g.en].join(" "));
-    let d = 0, c = 0;
-    tokens.forEach(tk => { if (hay.includes(tk)) d++; else if (it.cats.some(id => (catHay[id]||"").includes(tk))) c++; });
-    if (d) direct.push({it, s: d * 4 + c});
-    else if (c) viaCat.push({it, s: c});
+    const name = norm([it.n, it.ns].join(" "));
+    const rest = norm([it.a, it.as, it.d && it.d.en, it.d && it.d.es, it.g && it.g.en, it.g && it.g.es].join(" "));
+    let s = 0;
+    tokens.forEach(tk => {
+      if (name.includes(tk)) s += 8;
+      else if (it.cats.some(id => (catHay[id]||"").includes(tk))) s += 3;
+      else if (rest.includes(tk)) s += 1;
+    });
+    if (s) found.push({it, s});
   });
-  direct.sort((x,y) => y.s - x.s);
-  const out = direct.map(x => x.it);
-  if (out.length < 8) out.push(...viaCat.map(x => x.it).slice(0, 12 - out.length));
-  return out.slice(0, 30);
+  found.sort((x,y) => (y.s - x.s) || byName(x.it, y.it));
+  return found.map(x => x.it).slice(0, 60);
 }
 
 function searchView(q){
@@ -1406,6 +1427,11 @@ function suggestView(){
       <button type="button" class="bigspeak" id="sgSpeak" aria-label="${esc(t().listen)}">${ui("speaker")}</button>
     </div>
     <form class="sform" id="sform" novalidate>
+      <fieldset style="border:0;margin:0;padding:0"><legend style="font-weight:700;font-size:inherit;margin-bottom:8px">${esc(t().fKind)}</legend>
+        <div class="checks">
+          <label class="check on"><input type="radio" name="kind" value="new" checked><span>${esc(t().fKindNew)}</span></label>
+          <label class="check"><input type="radio" name="kind" value="fix"><span>${esc(t().fKindFix)}</span></label>
+        </div></fieldset>
       <label>${esc(t().fName)} <span class="opt">${esc(t().fReq)}</span><input name="place" required autocomplete="off"></label>
       <label>${esc(t().fTopic)}<select name="topic"><option value="">${esc(t().fTopicAny)}</option>${CATS.map(c => `<option value="${esc(c.en.label)}">${esc(c[LANG].label)}</option>`).join("")}</select></label>
       <div class="two">
@@ -1413,36 +1439,48 @@ function suggestView(){
         <label>${esc(t().fPhone)} ${opt}<input name="phone" type="tel" autocomplete="off"></label>
       </div>
       <label>${esc(t().fWeb)} ${opt}<input name="website" autocomplete="off" inputmode="url"></label>
-      <label>${esc(t().fHours)} ${opt}<textarea name="notes"></textarea></label>
-      <div class="two">
+      <label><span id="notesLabel">${esc(t().fHours)}</span> <span class="opt" id="notesOpt">${esc(t().fOpt)}</span><textarea name="notes"></textarea></label>
         <label>${esc(t().fYou)} <span class="opt">${esc(t().fOptional)}</span><input name="yourname" autocomplete="name"></label>
-        <label>${esc(t().fContact)} <span class="opt">${esc(t().fOptional)}</span><input name="contact" autocomplete="email"></label>
-      </div>
       <label class="hp" aria-hidden="true">Leave this empty<input type="checkbox" name="botcheck" tabindex="-1"></label>
       <div id="fmsg" role="status" aria-live="polite"></div>
       <button type="submit" class="tool print send" id="fsend">${ui("sms")}<span>${esc(t().fSend)}</span></button>
-      <p class="privacy">${esc(t().fPrivacy)}</p>
+      <p class="privacy">${esc(t().fPrivacy)}<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
     </form>`;
   document.title = t().suggestTitle + " - " + t().brand + " Norman";
   const form = $("#sform"), msg = $("#fmsg"), btn = $("#fsend");
   const say = (text, ok) => { msg.className = "fmsg " + (ok ? "ok" : "err"); msg.textContent = text; msg.scrollIntoView({block:"center", behavior:"smooth"}); };
+  // New place or correction: the big notes box asks the right question
+  form.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener("change", () => {
+    const fix = form.elements.kind.value === "fix";
+    form.querySelectorAll(".checks .check").forEach(l => l.classList.toggle("on", l.querySelector("input").checked));
+    $("#notesLabel").textContent = fix ? t().fWhatFix : t().fHours;
+    $("#notesOpt").textContent = fix ? "" : t().fOpt;
+  }));
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const f = form.elements, v = k => f[k].value.trim();
     if (!v("place")){ say(t().fNeedName, false); f.place.focus(); return; }
     if (f.botcheck.checked){ form.reset(); say(t().fThanks, true); return; }
-    if (!SUGGEST_FORM_KEY){ say(t().fNotSet, false); return; }
-    btn.disabled = true; btn.querySelector("span").textContent = t().fSending;
-    const data = {
-      access_key: SUGGEST_FORM_KEY,
-      subject: "Helping Neighbors Norman - missing place: " + v("place"),
-      from_name: "Helping Neighbors Norman website",
+    const fix = v("kind") === "fix";
+    const fields = {
+      "Type": fix ? "Correction to a listing" : "New place",
       "Place name": v("place"), "Kind of help": v("topic") || "Not sure",
       "Address or town": v("address"), "Phone": v("phone"), "Website": v("website"),
-      "Hours and notes": v("notes"), "Sent by": v("yourname"), "Their phone or email": v("contact"),
+      [fix ? "What needs to be fixed" : "Hours and notes"]: v("notes"), "Sent by": v("yourname"),
       "Site language": LANG === "es" ? "Spanish" : "English"
     };
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("contact"))) data.email = v("contact");   // lets you hit Reply
+    const subject = "Helping Neighbors Norman - " + (fix ? "correction: " : "new place: ") + v("place");
+    if (!SUGGEST_FORM_KEY){
+      // No form service set up yet: open the person's own email app, addressed to CONTACT_EMAIL
+      const body = Object.entries(fields).filter(([k,val]) => val).map(([k,val]) => k + ": " + val).join("\n");
+      location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      say(t().fMailOpened + CONTACT_EMAIL + ".", true);
+      return;
+    }
+    btn.disabled = true; btn.querySelector("span").textContent = t().fSending;
+    const data = {
+      access_key: SUGGEST_FORM_KEY, subject, from_name: "Helping Neighbors Norman website", ...fields,
+    };
     try{
       const r = await fetch("https://api.web3forms.com/submit", { method:"POST", headers:{ "Content-Type":"application/json", Accept:"application/json" }, body: JSON.stringify(data) });
       const j = await r.json().catch(() => ({}));
@@ -1471,6 +1509,7 @@ function paintChrome(){
   $("#footNote1").textContent = t().foot1;
   $("#footNote2").textContent = t().foot2;
   $("#thanks").textContent = t().thanks;
+  $("#contactLine").innerHTML = esc(t().contactLine) + `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>` + esc(t().contactOr).replace(/(form|formulario)/, `<a href="#/suggest">$1</a>`);
 }
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
   LANG = b.dataset.lang; store.set("lang", LANG); paintChrome(); route();
