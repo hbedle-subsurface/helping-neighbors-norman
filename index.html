@@ -164,7 +164,9 @@ h2.group{font-size:20px;margin:26px 0 10px;padding-bottom:6px;border-bottom:3px 
 .empty{background:#fff;border-radius:20px;padding:20px;box-shadow:var(--shadow)}
 
 footer{background:#fff;border-top:1px solid var(--line);margin-top:20px}
-.foot-in{max-width:980px;margin:0 auto;padding:22px 16px 34px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.foot-in{max-width:980px;margin:0 auto;padding:22px 16px 34px;display:flex;flex-direction:column;gap:18px}
+.foot-church{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.foot-church .proj{margin:0}
 .foot-in img{width:230px;max-width:60%;height:auto}
 .foot-in p{margin:0 0 6px;font-size:16px;color:var(--ink-soft)}
 .foot-in .proj{font-weight:700;color:var(--ink);font-size:17px}
@@ -433,13 +435,15 @@ main:focus{outline:none}
 
 <footer>
   <div class="foot-in">
-    <img src="fcc-logo.jpeg" alt="First Congregational Church of Norman, UCC">
-    <div>
-      <p class="proj" id="projLine"></p>
+    <div class="foot-info">
       <p id="footNote1"></p>
       <p id="footNote2"></p>
       <p id="contactLine"></p>
       <p id="thanks"></p>
+    </div>
+    <div class="foot-church">
+      <img src="fcc-logo.jpeg" alt="First Congregational Church of Norman, UCC">
+      <p class="proj" id="projLine"></p>
     </div>
   </div>
 </footer>
@@ -481,7 +485,7 @@ const T = {
     otherLangs:"Hojas de ayuda en otros idiomas · Help sheets in other languages", moreOptions:"Más opciones",
     detainedTile:"Si detienen a alguien", detainedSub:"Ayuda si ICE detiene a un familiar", jLawyer:"Abogados", jFind:"Buscar a alguien", jRights:"Sus derechos", jCons:"Consulados", jPlan:"Prepárese", jLinks:"Sitios confiables", secLawyers:"Llame a un abogado de inmigración", secPhones:"Línea de teléfono del gobierno", secCons:"Consulados: llame a su consulado", secLinks:"Sitios confiables y al día, en su idioma", moreHelp:"Ver toda la ayuda", shareSection:"Enviar esta página por WhatsApp",
     seeAll:"Ver toda la lista", printAll:"Imprimir toda la lista", download:"Ver o descargar la lista en PDF", printNote:"PDF en blanco y negro, horizontal", pdf:"lista-de-ayuda-es.pdf", printThis:"Imprimir esta lista", printPart:"Imprimir esta parte", printPage:"Imprimir esta página",
-    allTitle:"Toda la lista", allSub:"Toda la ayuda, por tema. Toque un tema para ir a esa parte.", goTo:"Ir a:", printedNote:"Los horarios y las reglas cambian. Llame antes de ir.", printedOn:"Impreso el ",
+    allTitle:"Toda la lista", allSub:"Toda la ayuda, por tema. Toque un tema para ir a esa parte.", goTo:"Ir a:", printedNote:"Comuníquese con cada grupo para confirmar los horarios y requisitos.", printedOn:"Impreso el ",
     brand:"Vecinos que Ayudan", sub:"Norman, Oklahoma", ask:"¿Qué ayuda necesita?", hint:"Toque una imagen.",
     listen:"Escuchar", stop:"Parar", call:"Llamar", map:"Mapa", share:"WhatsApp",
     back:"Inicio", voiceOn:"Voz: sí", voiceOff:"Voz: no", site:"Sitio web", email:"Correo",
@@ -494,8 +498,8 @@ const T = {
     s211:"Buscar ayuda", s211d:"Línea 211: le ayudan a encontrar servicios",
     shareSite:"Enviar esta página por WhatsApp", other:"Otros",
     proj:"Un proyecto de First Congregational Church of Norman, UCC",
-    foot1:"Los horarios y las reglas cambian. Llame antes de ir.",
-    foot2:"Lista revisada en octubre de 2026.",
+    foot1:"Comuníquese con cada grupo para confirmar los horarios y requisitos.",
+    foot2:"Lista revisada en diciembre de 2026.",
     thanks:"Gracias a Martie Buzzard y a todas las personas que reunieron esta información y la mantienen al día.",
     spokenIntro:"¿Qué ayuda necesita? Toque una imagen. Las imágenes son: ",
     copied:"Copiado", noMic:"Su teléfono no permite hablar aquí. Escriba la palabra.",
@@ -510,11 +514,11 @@ const T = {
     willPrint:n=>n+(n===1?" lugar para imprimir":" lugares para imprimir"), pickOne:"Escoja por lo menos un tema.",
     skipped:"No hay lugares en los lugares que escogió para: ",
     docTitle:"Lista de recursos de la comunidad", docSub:"Ayuda gratuita y de bajo costo en Norman, Oklahoma, y sus alrededores",
-    docBox1:"Los horarios y las reglas cambian. Llame antes de ir.",
+    docBox1:"Comuníquese con cada grupo para confirmar los horarios y requisitos.",
     docBox2:"Emergencia: 911 · Crisis emocional o suicidio: 988 (oprima 2 para español) · ¿No sabe a quién llamar?: 211",
     docBox3:"En internet, con botones para llamar y ver el mapa, y audio en español y en inglés: ",
     colOrg:"Organización", colAddr:"Dirección", colHours:"Horario y requisitos", colPhone:"Teléfono",
-    docShowing:"Esta hoja muestra: ", docOnly:"Solo en: ", updated:"Actualizada en noviembre de 2026",
+    docShowing:"Esta hoja muestra: ", docOnly:"Solo en: ", updated:"Lista revisada en diciembre de 2026",
     immTitle:"Inmigración: consulados e información de la corte",
     immNote:"Las reglas de inmigración cambian seguido. Para ayuda legal, vea los abogados de inmigración en la sección \"Recién llegados a Estados Unidos\".",
     mcfarlin:"Lista completa de recursos de McFarlin UMC", mcfarlinSub:"La lista más al día · en inglés · abre su sitio web", mcfarlinDoc:"Lista completa y más al día (en inglés), de McFarlin UMC: ", suggestBtn:"Agregar un lugar o corregir datos", suggestTitle:"Agregar un lugar o corregir datos",
@@ -532,7 +536,7 @@ const T = {
     otherLangs:"Help sheets in other languages · Hojas de ayuda en otros idiomas", moreOptions:"More options",
     detainedTile:"If someone is detained", detainedSub:"Help if ICE detains a family member", jLawyer:"Lawyers", jFind:"Find someone", jRights:"Your rights", jCons:"Consulates", jPlan:"Get ready", jLinks:"Trusted sites", secLawyers:"Call an immigration lawyer", secPhones:"Government phone line", secCons:"Consulates: call your consulate", secLinks:"Trusted, up-to-date sites in your language", moreHelp:"See all help", shareSection:"Send this page on WhatsApp",
     seeAll:"See the whole list", printAll:"Print the whole list", download:"View or download the list as a PDF", printNote:"Black-and-white PDF, landscape", pdf:"help-list-en.pdf", printThis:"Print this list", printPart:"Print this part", printPage:"Print this page",
-    allTitle:"The whole list", allSub:"All the help, by topic. Tap a topic to jump to it.", goTo:"Go to:", printedNote:"Hours and rules change. Please call before you go.", printedOn:"Printed ",
+    allTitle:"The whole list", allSub:"All the help, by topic. Tap a topic to jump to it.", goTo:"Go to:", printedNote:"Please contact each group to confirm hours and rules.", printedOn:"Printed ",
     brand:"Helping Neighbors", sub:"Norman, Oklahoma", ask:"What help do you need?", hint:"Tap a picture.",
     listen:"Listen", stop:"Stop", call:"Call", map:"Map", share:"WhatsApp",
     back:"Home", voiceOn:"Voice: on", voiceOff:"Voice: off", site:"Website", email:"Email",
@@ -545,8 +549,8 @@ const T = {
     s211:"Find help", s211d:"Dial 211: they help you find services",
     shareSite:"Send this page on WhatsApp", other:"Other",
     proj:"A project of First Congregational Church of Norman, UCC",
-    foot1:"Hours and rules change. Please call before you go.",
-    foot2:"List reviewed October 2026.",
+    foot1:"Please contact each group to confirm hours and rules.",
+    foot2:"List reviewed December 2026.",
     thanks:"Thank you to Martie Buzzard and everyone who gathered this information and keeps it up to date.",
     spokenIntro:"What help do you need? Tap a picture. The pictures are: ",
     copied:"Copied", noMic:"Your phone does not allow speaking here. Please type the word.",
@@ -561,11 +565,11 @@ const T = {
     willPrint:n=>n+(n===1?" place to print":" places to print"), pickOne:"Pick at least one topic.",
     skipped:"Nothing in the towns you picked for: ",
     docTitle:"Community Resource List", docSub:"Free and low-cost help in and around Norman, Oklahoma",
-    docBox1:"Hours and rules change. Please call before you go.",
+    docBox1:"Please contact each group to confirm hours and rules.",
     docBox2:"Emergency: 911 · Emotional crisis or suicide: 988 (press 2 for Spanish) · Not sure who to call: 211",
     docBox3:"Online, with phone and map buttons and audio in English and Spanish: ",
     colOrg:"Organization", colAddr:"Address", colHours:"Hours and requirements", colPhone:"Phone",
-    docShowing:"This copy shows: ", docOnly:"Only in: ", updated:"Updated November 2026",
+    docShowing:"This copy shows: ", docOnly:"Only in: ", updated:"List reviewed December 2026",
     immTitle:"Immigration: consulates and court information",
     immNote:"Immigration rules change often. For legal help, see the immigration lawyers listed under \"New to the U.S.\"",
     mcfarlin:"McFarlin UMC's full Community Resource List", mcfarlinSub:"The most up-to-date list · opens their website", mcfarlinDoc:"Full, most up-to-date list from McFarlin UMC: ", suggestBtn:"Add a place or fix a listing", suggestTitle:"Add a place or fix a listing",

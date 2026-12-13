@@ -11,7 +11,7 @@
 const path = require("path");
 const { chromium } = require("playwright");
 
-const UPDATED = { en: "Updated November 2026", es: "Actualizada en noviembre de 2026" };
+const UPDATED = { en: "List reviewed December 2026", es: "Lista revisada en diciembre de 2026" };
 const FOOT = {
   en: "Helping Neighbors Norman · Community Resource List · " + UPDATED.en,
   es: "Vecinos que Ayudan · Lista de recursos de la comunidad · " + UPDATED.es
